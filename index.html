@@ -177,7 +177,9 @@ button:disabled{opacity:.6;cursor:wait}
   var t0 = S.get('pt_tok');
   if (t0 && API.indexOf('https://') === 0) {
     $('login').style.display = 'none';
-    call({ a: 'whoami', token: t0 }).then(function (j) { return openApp(t0, j.name, j.role, j.tabs); })
+    call({ a: 'whoami', token: t0 }).then(function (j) {
+      if (j.tabs === undefined) { logout('Hệ thống vừa cập nhật, vui lòng đăng nhập lại.'); return; }
+      return openApp(t0, j.name, j.role, j.tabs); })
       .catch(function () { logout(''); });
   } else { $('u').focus(); }
 })();
