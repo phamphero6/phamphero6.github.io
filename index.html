@@ -122,7 +122,7 @@ button:disabled{opacity:.6;cursor:wait}
     var user = { name: C.name, role: C.role, can: function () { return Promise.resolve(C.role !== 'view'); } };
     var caps = { db: db, downloads: downloads, mcp: mcp, user: user };
     window.claude = { __phero: true, use: function (n) { return caps[n] ? Promise.resolve(caps[n]) : Promise.reject(new Error('Không có ' + n)); } };
-    window.PHERO = { name: C.name, role: C.role, logout: function () { window.top.postMessage({ pheroLogout: 1, bye: 1 }, '*'); } };
+    window.PHERO = { name: C.name, role: C.role, tabs: C.tabs, call: function (a, b) { return call(a, b); }, logout: function () { window.top.postMessage({ pheroLogout: 1, bye: 1 }, '*'); } };
     window.__pheroSub = function (frame, name) {
       call('page', { name: name }).then(function (j) { frame.srcdoc = __phInject(j.html, C.raw); })
         .catch(function (e) { frame.srcdoc = '<p style="font:15px sans-serif;padding:24px">Không tải được trang: ' + String(e.message).replace(/</g, '&lt;') + '</p>'; });
@@ -130,8 +130,8 @@ button:disabled{opacity:.6;cursor:wait}
   }
 
   function __phInject(html, cfg) {
-    var raw = { api: cfg.api, token: cfg.token, name: cfg.name, role: cfg.role };
-    var full = { api: raw.api, token: raw.token, name: raw.name, role: raw.role, raw: raw };
+    var raw = { api: cfg.api, token: cfg.token, name: cfg.name, role: cfg.role, tabs: cfg.tabs };
+    var full = { api: raw.api, token: raw.token, name: raw.name, role: raw.role, tabs: raw.tabs, raw: raw };
     var esc = function (src) { return src.replace(/<\/script/gi, '<\\/script'); };
     var tag = '<script>window.__PHERO_CFG=' + JSON.stringify(full).replace(/</g, '\\u003c') + ';' +
       'window.__phShim=' + esc(__phShim.toString()) + ';' +
@@ -143,10 +143,10 @@ button:disabled{opacity:.6;cursor:wait}
 
   function show(on) { $('login').style.display = on ? 'none' : 'grid'; $('app').style.display = on ? 'block' : 'none'; }
 
-  function openApp(tok, name, role) {
+  function openApp(tok, name, role, tabs) {
     $('busy').style.display = 'grid';
     return call({ a: 'page', token: tok, name: 'index.html' }).then(function (j) {
-      $('app').srcdoc = __phInject(j.html, { api: API, token: tok, name: name, role: role });
+      $('app').srcdoc = __phInject(j.html, { api: API, token: tok, name: name, role: role, tabs: tabs || [] });
       show(true);
     }).finally(function () { $('busy').style.display = 'none'; });
   }
@@ -168,7 +168,7 @@ button:disabled{opacity:.6;cursor:wait}
     $('go').disabled = true; $('err').textContent = '';
     call({ a: 'login', u: $('u').value, p: $('p').value }).then(function (j) {
       S.set('pt_tok', j.token); S.set('pt_name', j.name); S.set('pt_role', j.role);
-      return openApp(j.token, j.name, j.role);
+      return openApp(j.token, j.name, j.role, j.tabs);
     }).catch(function (x) { $('err').textContent = x.message || 'Không đăng nhập được.'; })
       .finally(function () { $('go').disabled = false; $('p').value = ''; });
   });
@@ -177,7 +177,7 @@ button:disabled{opacity:.6;cursor:wait}
   var t0 = S.get('pt_tok');
   if (t0 && API.indexOf('https://') === 0) {
     $('login').style.display = 'none';
-    call({ a: 'whoami', token: t0 }).then(function (j) { return openApp(t0, j.name, j.role); })
+    call({ a: 'whoami', token: t0 }).then(function (j) { return openApp(t0, j.name, j.role, j.tabs); })
       .catch(function () { logout(''); });
   } else { $('u').focus(); }
 })();
