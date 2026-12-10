@@ -1,0 +1,1409 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Toàn Cầu Insurance - Phero Task</title>
+<meta name="claude:search" content="Công cụ nội bộ của Toàn Cầu Insurance, mở bằng mật khẩu. Trang chủ chia thẻ đối tác theo loại công việc: import dữ liệu nhân sự (TPBank, Kienlongbank), báo cáo claim định kỳ (Home Credit), tài liệu sản phẩm (bolttech × Điện Máy Xanh, iProtec+ ACS; Toàn Cầu Health Cash) và quy trình nội bộ (demo Base VH KD27–KD31 trong khung nhúng). Mỗi thẻ có mã viết tắt và màu riêng; phần tài liệu có biểu đồ hợp đồng theo tháng, bảng phí và bảng tra thuật ngữ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--hair:rgba(0,0,0,.09);--acc:#0550a3;--acc-ink:#fff;--ok:#1d8a4a;--okbg:#e5f6ec;--no:#d70015;--nobg:#ffebed;--warn:#fff6dd;--hi:#f0f0f5;--seg:#e8e8ed;--r:18px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--hair:rgba(255,255,255,.12);--acc:#4d9bff;--ok:#30d158;--okbg:#12301c;--no:#ff6961;--nobg:#3a1614;--warn:#3a3016;--hi:#2c2c2e;--seg:#2c2c2e;--shadow:none}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--hair:rgba(255,255,255,.12);--acc:#4d9bff;--ok:#30d158;--okbg:#12301c;--no:#ff6961;--nobg:#3a1614;--warn:#3a3016;--hi:#2c2c2e;--seg:#2c2c2e;--shadow:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Be Vietnam Pro",Roboto,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.stripe{display:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto;padding:10px 24px}
+.logo{height:34px;width:auto;display:block}
+h1{font-size:14px;font-weight:700;letter-spacing:.08em;margin:0;line-height:1.25}
+.sub{color:var(--mute);margin:0;font-size:12px}
+.brand .sp{flex:1}
+.ppill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:980px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair);font-weight:600;font-size:13px}
+.ppill i{width:9px;height:9px;border-radius:50%;background:var(--pc,var(--acc))}
+nav,.hcnav{display:flex;max-width:1200px;margin:22px auto 0;padding:0 24px}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--seg);border-radius:12px}
+.seg button{border:0;background:none;padding:7px 18px;border-radius:9px;font:inherit;font-weight:500;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+main{max-width:1200px;margin:0 auto;padding:20px 24px 64px}
+section[hidden]{display:none}
+.card{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card .note:first-child{margin-top:0}
+textarea{width:100%;min-height:120px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--hi);color:var(--ink);border:0;border-radius:12px;padding:12px 14px;resize:vertical}
+.inp{flex:1;min-width:200px;height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--hi);color:var(--ink);font:inherit}
+.b{height:38px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:980px;border:0;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;transition:filter .15s,background .15s}
+.b.alt{background:var(--hi);color:var(--acc)}
+.b:hover:not(:disabled){filter:brightness(1.1)}.b.alt:hover:not(:disabled){filter:brightness(.96)}
+.b:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.card .bar:first-child{margin-top:0}
+.sp{flex:1}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.card .bar+.note{margin:12px 0 0}
+.chip{background:var(--hi);border-radius:980px;padding:5px 14px;font-size:13px}
+.chip:empty{display:none}
+.msg{padding:12px 16px;border-radius:14px;background:var(--warn);margin-bottom:16px;display:none;box-shadow:var(--shadow)}
+.msg.show{display:block}
+.tw{overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);max-height:60vh}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);z-index:1;font-weight:600;font-size:12px;color:var(--mute)}
+tbody tr:hover td{background:var(--hi)}
+tr.bad td{background:var(--nobg)}
+td input{width:100%;min-width:90px;height:32px;background:transparent;color:inherit;border:0;border-radius:8px;padding:0 10px;font:inherit}
+td input:hover,td input:focus{background:var(--hi)}
+.pill{display:inline-block;padding:2px 11px;border-radius:980px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:var(--nobg);color:var(--no)}
+.x{width:28px;height:28px;display:inline-grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--mute);font-size:18px;cursor:pointer;line-height:1}
+.x:hover{background:var(--nobg);color:var(--no)}
+.name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.seq{background:var(--hi);padding:3px 10px;border-radius:8px}
+#home h2{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:32px 0 10px}
+#home .note{font-size:15px;max-width:560px}
+.pgrid{display:grid;gap:30px;margin-top:22px}
+.pghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.pghead h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pbadge{min-width:54px;height:54px;padding:0 10px;border-radius:15px;background:var(--pc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.03em}
+.ptype{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--pc) 75%,var(--ink));background:color-mix(in srgb,var(--pc) 13%,transparent);padding:4px 11px;border-radius:980px;white-space:nowrap}
+header{box-shadow:inset 0 -3px 0 var(--pc,transparent)}
+.ppill{box-shadow:inset 0 0 0 1.5px var(--pc,var(--hair))}
+.pcard{text-align:left;background:var(--card);border:0;border-radius:22px;padding:26px 24px 22px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pc)}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.pcard strong{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pcard .go{margin-top:auto;padding-top:8px;color:var(--pc);font-weight:600}
+@media (prefers-reduced-motion:reduce){.pcard,.seg button,.b{transition:none}.pcard:hover{transform:none}}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:22px;max-width:420px;width:calc(100% - 32px);box-shadow:0 24px 64px rgba(0,0,0,.28)}
+dialog::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#dmsg{margin:0 0 18px;white-space:pre-line;font-size:15px}
+@media (max-width:700px){
+body{font-size:15px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.brand{padding:8px 14px;gap:10px}.logo{height:30px}
+main{padding:14px 14px 24px}
+#home h2{font-size:28px;margin-top:20px}
+nav,.hcnav{position:fixed;left:0;right:0;bottom:0;max-width:none;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--hair);z-index:30}
+.seg{display:flex;width:100%}.seg button{flex:1;padding:10px 4px;font-size:13px}
+textarea,.inp,td input{font-size:16px}
+.bar .b{flex:1 1 140px;height:44px}
+.bar .sp{display:none}
+.bar:has(#export){position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:10px 0;margin-top:8px;z-index:4}
+.bar:has(#export) #export{flex:2 1 160px}
+.tw{max-height:none;overflow:visible;background:none;box-shadow:none;border-radius:0}
+table,tbody{display:block;width:100%}
+tr:has(>th){display:none}
+tr{display:block;position:relative;background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;padding:10px 46px 10px 14px}
+tr.bad{box-shadow:inset 0 0 0 1.5px var(--no)}
+tbody tr:hover td,tr.bad td{background:none}
+td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right;overflow-wrap:anywhere}
+td::before{content:attr(data-label);color:var(--mute);text-align:left;flex:0 0 40%}
+td[colspan]::before,td:has(>.x)::before,td:has(>button[data-h])::before,td:has(>button[data-k])::before{display:none}
+td:has(>.x){position:absolute;top:4px;right:4px;padding:0}
+.x{width:44px;height:44px;font-size:24px}
+td input{width:58%;min-width:0;height:40px;background:var(--hi)}
+td:has(>button[data-h]),td:has(>button[data-k]){justify-content:flex-end;flex-wrap:wrap}
+}
+.hc-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.hc-slot{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--hair);border-radius:14px;padding:14px;cursor:pointer;min-width:0;background:var(--hi);transition:border-color .15s}
+.hc-slot:hover,.hc-slot.drag{border-color:var(--pc,var(--acc))}
+.hc-slot.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.hc-slot.err{border-style:solid;border-color:var(--no);background:var(--nobg)}
+.hc-slot.busy{opacity:.6}
+.hc-tag{font-weight:700;background:var(--pc,var(--acc));color:#fff;border-radius:8px;padding:5px 10px}
+.hc-main{display:grid;min-width:0;flex:1}.hc-main strong{overflow-wrap:anywhere;font-weight:600}
+.hc-w{padding:9px 12px;border-radius:10px;margin:8px 0 0;font-size:13px}.hc-w.warn{background:var(--warn)}.hc-w.info{background:var(--hi);color:var(--mute)}
+
+/* ===== Bố cục mới: menu trái (A) + màn hình thao tác theo bước (B) ===== */
+#side{display:none}
+@media (min-width:900px){
+body{padding-left:256px}
+#side{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:256px;padding:18px 14px;background:#0b2545;color:#dbe4f0;overflow-y:auto;z-index:25}
+.sbrand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+.sbrand b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;color:#0550a3;font-size:13px}
+.sbrand strong{display:block;color:#fff;letter-spacing:.05em;font-size:13px}.sbrand small{color:#9fb3cc;font-size:12px}
+.slab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8ea4bf;padding:14px 10px 4px}
+.sit{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:#dbe4f0;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.sit:hover{background:#12305a}.sit[aria-current="page"]{background:#1d4275;color:#fff;font-weight:600}
+.sit i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,#9fb3cc)}
+.sit em{margin-left:auto;font-style:normal;font-size:11px;color:#9fb3cc}
+.sfoot{margin-top:auto;padding:12px 10px 0;font-size:12px;color:#8ea4bf}
+}
+.steps{display:flex;align-items:center;gap:12px;max-width:1200px;margin:18px auto 0;padding:16px 24px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.st{display:flex;align-items:center;gap:9px;white-space:nowrap;color:var(--mute);font-size:13.5px}
+.st b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--hair);font-size:13px;color:var(--mute)}
+.st.on{color:var(--ink);font-weight:700}.st.on b{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.ok b{background:var(--ok);border-color:var(--ok);color:#fff}.st.ok{color:var(--ink)}
+.sl{flex:1;height:2px;background:var(--hair);min-width:16px}.sl.ok{background:var(--ok)}
+.t1g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.sum{position:sticky;top:90px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;font-size:13.5px}
+.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fchips button{height:34px;padding:0 14px;border-radius:980px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.fchips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+#prev[data-f="ok"] tr.bad{display:none}
+#prev[data-f="bad"] tr:not(.bad):not(:has(th)){display:none}
+@media (max-width:899px){.t1g{grid-template-columns:1fr}.sum{position:static}.steps{margin:12px 14px 0;padding:12px;gap:6px;overflow-x:auto}.st span{display:none}.st.on span{display:inline}}
+.plist{display:flex;flex-direction:column;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.prow{display:flex;align-items:center;gap:16px;width:100%;padding:14px 18px;border:0;border-bottom:1px solid var(--hair);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:inset 4px 0 0 var(--pc)}
+.prow:last-child{border-bottom:0}.prow:hover{background:var(--hi)}
+.prow .pbadge{width:54px;min-width:54px;padding:0;height:40px;border-radius:11px;font-size:13px}
+.pinfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.pinfo strong{font-size:15.5px}
+.pgo{font-size:24px;color:var(--mute);line-height:1}
+#home .pgrid{gap:22px}
+#home .pinfo .note{max-width:none;font-size:13.5px}
+</style>
+<div id="gate" style="position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:16px"><form id="gateF" style="background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:28px;max-width:360px;width:100%"><h1 style="margin:0 0 6px;font-size:16px">TOÀN CẦU INSURANCE</h1><p class="note" style="margin:0 0 14px">Nhập mật khẩu để truy cập Import Data.</p><input id="gatePw" class="inp" type="password" autocomplete="off" placeholder="Mật khẩu" style="width:100%"><p id="gateErr" class="note" style="color:var(--no);margin:8px 0 0;min-height:18px"></p><button class="b" type="submit" style="width:100%;margin-top:8px">Vào trang</button></form></div>
+<aside id="side" aria-label="Menu chính"></aside>
+<div class="stripe" id="stripe"></div>
+<header>
+  <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Toàn Cầu Insurance"><div><h1>TOÀN CẦU INSURANCE</h1><p class="sub" id="sub">Import Data · Chọn đối tác để bắt đầu</p></div>
+    <span class="sp"></span><span class="ppill" id="ppill" hidden></span><button class="b alt" id="switch" hidden>Đổi đối tác</button></div>
+</header>
+<main id="home"><h2>Chọn công việc</h2><p class="note">Bấm vào một dòng để mở công việc. Mã viết tắt và màu của mỗi đối tác đi theo thanh tiêu đề khi bạn vào trong.</p><div class="pgrid" id="pgrid"></div></main>
+<div id="app" hidden>
+<div class="steps" id="steps" aria-label="Các bước"></div>
+<nav role="tablist"><div class="seg">
+  <button role="tab" aria-selected="true" data-t="t1">Nhập dữ liệu</button>
+  <button role="tab" aria-selected="false" data-t="t2" id="tabB">Danh mục chi nhánh</button>
+  <button role="tab" aria-selected="false" data-t="t3">Lịch sử xuất</button>
+  <button role="tab" aria-selected="false" data-t="t4" id="tabS" hidden>Quản lý nhân sự</button>
+</div></nav>
+<main>
+<div id="msg" class="msg" role="status"></div>
+<section id="t1"><div class="t1g"><div class="t1m">
+  <div class="card">
+    <p class="note" id="hint"></p>
+    <textarea id="paste" placeholder="Dán dữ liệu vào đây (Ctrl+V)"></textarea>
+    <div class="bar">
+      <button class="b" id="parse">Đọc dữ liệu đã dán</button>
+      <label class="b alt" style="cursor:pointer">Chọn file Excel<input type="file" id="file" accept=".xlsx,.xls" hidden></label>
+      <button class="b alt" id="clear">Xóa hết</button>
+      <span class="sp"></span>
+      <span class="chip" id="stat"></span>
+    </div>
+  </div>
+  <div class="fchips" id="fchips"></div>
+  <div class="tw"><table id="prev"></table></div>
+  <div class="bar">
+    <label class="note" id="skipdupl" hidden><input type="checkbox" id="skipdup"> Bỏ qua dòng trùng khi xuất</label>
+    <label class="note" id="drvl" hidden><input type="checkbox" id="drv" checked> Lưu thêm bản sao vào Google Drive (<span id="drvn"></span>)</label>
+    <span class="sp"></span>
+    <span class="note">Tên file tiếp theo: <span class="seq name" id="next">...</span></span>
+    <button class="b" id="export" disabled>Xuất Excel</button>
+  </div>
+</div><aside class="sum card" id="sum" aria-label="Tóm tắt phiên"></aside></div></section>
+<section id="t2" hidden>
+  <div class="card">
+    <p class="note">Bảng dùng để tra BR Code, code, tên chi nhánh. Sửa trực tiếp trong ô, thêm hoặc xóa dòng rồi bấm Lưu thay đổi để cập nhật chung.</p>
+    <div class="bar">
+      <input id="bq" class="inp" type="search" placeholder="Tìm theo mã hoặc tên">
+      <button class="b alt" id="badd">Thêm dòng</button>
+      <button class="b alt" id="breload">Tải lại</button>
+      <button class="b" id="bsave">Lưu thay đổi</button>
+    </div>
+    <p class="note" id="bcount"></p>
+  </div>
+  <div class="tw"><table id="btab"></table></div>
+</section>
+<section id="t3" hidden>
+  <div class="card"><p class="note" style="margin:0">Chỉ hiện các file của đối tác đang chọn. File được lưu kèm dữ liệu nên có thể tải lại bất cứ lúc nào.</p></div>
+  <div class="tw"><table id="hist"></table></div>
+</section>
+<section id="t4" hidden>
+  <div class="card">
+    <p class="note">Danh sách nhân sự được cập nhật tự động mỗi lần xuất file import. Dùng để kiểm tra trùng lặp (Mã NV, email, tên đăng nhập...) và sửa hoặc xóa trực tiếp. Khi tạo file import mới, hệ thống đối chiếu với danh sách này và báo dòng trùng.</p>
+    <div class="bar">
+      <input id="sq" class="inp" type="search" placeholder="Tìm theo mã NV, tên, email">
+      <button class="b alt" id="sdup" type="button">Chỉ hiện dòng trùng</button>
+      <button class="b alt" id="sback" type="button">Nạp từ lịch sử xuất</button>
+      <button class="b alt" id="sreload" type="button">Tải lại</button>
+      <button class="b" id="ssave" type="button">Lưu thay đổi</button>
+    </div>
+    <p class="note" id="scount"></p>
+  </div>
+  <div class="tw"><table id="stab"></table></div>
+  <div class="card" style="margin-top:16px"><div class="bar"><strong>Lịch sử thay đổi</strong><span class="sp"></span><input id="slogq" class="inp" type="search" placeholder="Tìm theo Mã NV, tên, nội dung"><button class="b alt" id="slogr" type="button">Tải lại</button></div><p class="note" style="margin:8px 0 0">Mọi lần sửa, xóa hoặc nhập nhân sự đều được ghi lại tại đây, mới nhất ở trên cùng.</p></div>
+  <div class="tw"><table id="slog"></table></div>
+</section>
+
+</main>
+</div>
+<div id="hcapp" hidden>
+<div class="hcnav"><div class="seg" role="tablist">
+  <button role="tab" aria-selected="true" data-ht="hc1">Tổng hợp báo cáo</button>
+  <button role="tab" aria-selected="false" data-ht="hc2">Lịch sử phiên bản</button>
+</div></div>
+<main>
+<div class="msg" role="status"></div>
+<section id="hc1">
+  <div class="card">
+    <div class="bar"><div><strong>Báo cáo claim hàng tháng</strong><p class="note" style="margin:2px 0 0">Tải file CI, TWI, PPI. Dữ liệu được lấy theo mã cột (hàng 5) và gộp vào mẫu REPORT CLAIM HOMECREDIT.</p></div><span class="sp"></span><label class="note" style="margin:0">Kỳ báo cáo <input id="hcPeriod" class="inp" style="min-width:110px;flex:none;width:120px" type="text" autocomplete="off"></label></div>
+    <div id="hcSlots" class="hc-slots"></div>
+    <p class="note" id="hcTotal" style="margin:0 0 12px"></p>
+    <div class="bar"><button class="b" id="hcGo" type="button" disabled>Tổng hợp &amp; lưu phiên bản</button>
+      <label class="note" style="margin:0"><input type="checkbox" id="hcAuto" checked> Tự tải file sau khi tổng hợp</label>
+      <label class="note" id="hcDrvl" hidden style="margin:0"><input type="checkbox" id="hcDrv" checked> Tự lưu bản sao vào Google Drive (<span id="hcDrvn"></span>)</label>
+      <span class="sp"></span><span class="note" id="hcHint" style="margin:0"></span></div>
+    <p class="note">Tên file tiếp theo: <span class="seq name" id="hcNext">...</span></p>
+  </div>
+  <div class="card" id="hcResult" hidden aria-live="polite"></div>
+</section>
+<section id="hc2" hidden>
+  <div class="card"><p class="note" style="margin:0">Mỗi lần tổng hợp tự lưu một phiên bản dùng chung. Bấm Tải lại để dựng lại đúng file của phiên bản đó.</p><div class="bar"><button class="b alt" id="hcDelAll" type="button">Xóa tất cả lịch sử</button></div></div>
+  <div class="tw"><table id="hcHist"></table></div>
+</section>
+</main>
+</div>
+<style>
+.bt h2{font-size:clamp(24px,3.2vw,32px);line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:4px 0 10px;text-wrap:balance}
+.bt h3{font-size:16px;font-weight:700;margin:0 0 4px}
+.bt .src{font-size:12px;color:var(--mute);margin:0}
+.bt-hero{border-top:6px solid var(--pc)}
+.bt-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:16px}
+.bt-kp div{background:var(--hi);border-radius:14px;padding:12px 14px}.bt-kp b{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:700;white-space:nowrap;color:var(--pc)}.bt-kp span{font-size:13px;color:var(--mute)}
+.bt-g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.bt-fig{position:relative;min-height:300px;margin-top:8px}.bt-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.bt-fig text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.bt-split{display:flex;height:50px;border-radius:10px;overflow:hidden;margin:14px 0 12px}.bt-split div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.bt-leg{display:grid;gap:8px;font-size:14px}.bt-leg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:baseline}.bt-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.bt-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.bt-st{position:relative;padding:50px 14px 0 0}.bt-st::before{content:"";position:absolute;top:19px;left:0;right:0;height:4px;background:var(--pc)}.bt-st:last-child::before{right:auto;width:20px}
+.bt-st::after{content:"";position:absolute;top:10px;left:0;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--pc)}
+.bt-st p{margin:0;font-size:14px;color:var(--mute)}
+.bt-ins{margin-top:18px;border:1.5px dashed #e07a1f;border-radius:14px;padding:12px 14px;font-size:14px}
+.bt td{white-space:normal}.bt td.n,.bt th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt .tw{max-height:none;margin-bottom:16px}
+.bt-lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px}
+.bt-lim div{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;border-left:5px solid var(--pc)}.bt-lim b{display:block;font-size:18px}
+.bt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bt-chip{font:inherit;font-size:13px;min-height:36px;padding:0 14px;border:0;border-radius:980px;background:var(--hi);color:var(--ink);cursor:pointer}
+.bt-chip[aria-pressed=true]{background:var(--pc);color:#fff}
+.bt-tag{display:inline-block;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--pc) 75%,var(--ink));white-space:nowrap}
+.bt-term b{display:block}.bt-term em{font-style:normal;font-size:12px;color:var(--mute)}
+.bt ol{margin:0;padding-left:1.3em}.bt ol li{margin-bottom:10px}
+@media(max-width:820px){.bt-g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bt-route{grid-template-columns:minmax(0,1fr)}.bt-st{padding:0 0 20px 36px}.bt-st::before{top:0;bottom:0;left:9px;right:auto;width:4px;height:auto}.bt-st:last-child::before{bottom:auto;height:20px;width:4px}.bt-st::after{top:2px}.bt .tw{overflow:visible}}
+</style>
+<div id="btapp" hidden>
+<div class="hcnav"><div class="seg" role="tablist" id="btnav">
+  <button role="tab" aria-selected="true" data-bt="bt1">Tổng quan &amp; thuật ngữ</button>
+  <button role="tab" aria-selected="false" data-bt="bt2">Phí &amp; quyền lợi</button>
+  <button role="tab" aria-selected="false" data-bt="bt4">Cần làm rõ</button>
+</div></div>
+<main class="bt">
+<section id="bt1">
+  <div class="card bt-hero">
+    <p class="src">Nguồn: Điều khoản dịch vụ song ngữ 27/10/26 · Business case ACS 04/12/26</p>
+    <h2>iProtec+ ACS: dự kiến 22.736 hợp đồng, 74,7 tỷ phí bán trong năm</h2>
+    <p class="note" style="margin:0;max-width:70ch;font-size:14px">Gói bảo vệ iPhone đồng thương hiệu: bolttech đổi máy và sửa hư hỏng do tai nạn, Apple bảo hành phần cứng và pin, Điện Máy Xanh/Topzone chỉ phân phối.</p>
+    <div class="bt-kp">
+      <div><b>538.400</b><span>iPhone bán ra dự kiến</span></div>
+      <div><b>3,9%</b><span>tỷ lệ đính kèm cả năm</span></div>
+      <div><b>2,835 tr</b><span>phí trung bình mỗi đơn</span></div>
+      <div><b>10,1 tỷ</b><span>phí BH sau hoa hồng</span></div>
+    </div>
+  </div>
+  <div class="bt-g2">
+    <div class="card"><h3>Số hợp đồng theo tháng và tỷ lệ đính kèm</h3><p class="note" style="margin:0">Tháng 9–12 chiếm 74% hợp đồng cả năm, trùng mùa ra iPhone mới</p><div class="bt-fig"><svg id="btsvg" role="img" aria-label="Biểu đồ số hợp đồng và tỷ lệ đính kèm theo tháng"></svg></div></div>
+    <div class="card"><h3>Một đơn 2.835.000đ chia thế nào</h3>
+      <div class="bt-split"><div style="flex:1235;background:#6b7a86">1,235tr</div><div style="flex:1216;background:var(--pc)">1,216tr</div><div style="flex:384;background:#e07a1f">384k</div></div>
+      <div class="bt-leg">
+        <div><i style="background:#6b7a86"></i><span>Chênh lệch phí bán và giá TP (phần kênh giữ lại, ~43,6%)</span><b>1.235.000</b></div>
+        <div><i style="background:var(--pc)"></i><span>Giá TP còn lại sau phần bảo hiểm</span><b>1.216.000</b></div>
+        <div><i style="background:#e07a1f"></i><span>Phí BH sau hoa hồng = 24% × giá TP</span><b>384.000</b></div>
+      </div>
+      <p class="note" style="margin:12px 0 0">Giá TP = 1.600.000đ/đơn. Cách hiểu "thuần phí / giá bolttech thu về" là suy đoán, cần xác nhận.</p>
+    </div>
+  </div>
+  <div class="card"><h3>Bốn bên trên một tuyến</h3>
+    <div class="bt-route">
+      <div class="bt-st"><h3>Khách hàng</h3><p>Mua iPhone tại ĐMX/Topzone, đăng ký gói trong hạn. Trả Phí Chương trình lúc mua, Phí Dịch vụ mỗi lần dùng quyền lợi.</p></div>
+      <div class="bt-st"><h3>Điện Máy Xanh / Topzone</h3><p>Kênh bán. Chỉ phân phối, không cung cấp và không quyết định về Dịch vụ. Xác định Device RRP.</p></div>
+      <div class="bt-st"><h3>bolttech Việt Nam</h3><p>Nhà cung cấp Dịch vụ: nhận yêu cầu, thu Phí Dịch vụ, đổi máy, điều phối sửa chữa, vận hành cổng IProtec+.bolttech.vn.</p></div>
+      <div class="bt-st"><h3>Apple / AASP</h3><p>Apple South Asia Pte. Ltd.: bảo hành phần cứng, pin, hỗ trợ 24/7, iCloud 50GB. Trung tâm ủy quyền thực hiện sửa chữa.</p></div>
+    </div>
+    <div class="bt-ins"><b>Hãng bảo hiểm:</b> không được nêu trong Điều khoản Dịch vụ (tài liệu chỉ dùng "dịch vụ", "phí chương trình"). Rủi ro ADLD nhiều khả năng được bảo hiểm qua hợp đồng riêng giữa bolttech và hãng bảo hiểm, ứng với dòng "Phí BH sau hoa hồng".</div>
+  </div>
+  <div class="card" id="btgloss" style="border-top:6px solid var(--pc)">
+    <h3>Tra thuật ngữ</h3>
+    <p class="note" style="margin:0 0 12px">46 thuật ngữ trong Điều khoản dịch vụ và file business case, chia theo nhóm.</p>
+    <div class="bar"><input id="btq" class="inp" type="search" placeholder="Tìm: RRP, đổi máy, ADLD… (gõ không dấu cũng được)" aria-label="Tìm thuật ngữ"></div>
+    <div class="bt-chips" id="btchips" style="margin-top:12px"></div>
+    <p class="note" id="btcnt" style="margin:12px 0 0"></p>
+  </div>
+  <div class="tw"><table><tr><th>Thuật ngữ</th><th>Giải thích</th><th>Nhóm</th></tr><tbody id="btb3"></tbody></table></div>
+</section>
+<section id="bt2" hidden>
+  <div class="card"><h3>Phí Chương trình theo Band (gồm VAT)</h3><p class="note" style="margin:0">Khách trả một lần khi mua gói. Band 5–6 bản tiếng Anh còn ghi "tbu".</p></div>
+  <div class="tw"><table><tr><th>Band</th><th>Mẫu</th><th class="n">12 tháng</th><th class="n">24 tháng</th></tr><tbody id="btb1"></tbody></table></div>
+  <div class="card"><h3>Phí Dịch vụ mỗi lần sử dụng</h3><p class="note" style="margin:0">Trả thẳng cho bolttech khi gửi yêu cầu, tương tự mức khấu trừ.</p></div>
+  <div class="tw"><table><tr><th>Loại dịch vụ</th><th class="n">Phí</th><th>Áp dụng</th></tr><tbody id="btb2"></tbody></table></div>
+  <div class="bt-lim">
+    <div><b>2 lần / 12 tháng</b>Đổi Thiết bị, 12 tháng liên tục</div>
+    <div><b>Không giới hạn</b>Sửa chữa trong Thời hạn Chương trình</div>
+    <div><b>12–24 tháng</b>Thời hạn hợp đồng</div>
+    <div><b>Hoàn 100%</b>Huỷ trong 30 ngày đầu, chưa có yêu cầu dịch vụ</div>
+  </div>
+</section>
+<section id="bt4" hidden>
+  <div class="bt-g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+    <div class="card"><h3 style="margin-bottom:12px">Điều khoản dịch vụ: cần làm rõ với bolttech</h3><ol>
+      <li><b>Hạn đăng ký vênh nhau:</b> Điều 4 ghi máy mua không quá 30 ngày, Điều 10 ghi 60 ngày.</li>
+      <li><b>ADLD chưa định nghĩa</b> dù dùng nhiều lần. Phí Thay Màn hình, Phí Phần cứng &amp; Thay pin cũng chưa định nghĩa.</li>
+      <li><b>Thuế:</b> tiêu đề bảng phí ghi "exclusive of GST" (thuế Singapore), dòng dưới lại ghi đã gồm thuế. Có lỗi "Vietnam Dollars", "VHD".</li>
+      <li><b>Sót từ mẫu nước ngoài:</b> NRIC, Employment Pass, S Pass; link bảo hành Apple bản Malaysia; "Appendix D of this Agreement", "Programme Providers", điều khoản số điện thoại dẫn tới Điều 17.</li>
+      <li><b>Tên bolttech tiếng Việt</b> chưa thống nhất: "Bảo vệ Thiết bị Bolttech Việt Nam" và "Device Protection Bolttech Việt Nam".</li>
+      <li><b>Còn trống:</b> email huỷ hợp đồng, hotline Apple "(to be updated)", Band 5–6 "tbu".</li>
+      <li><b>Phí đổi 20%</b> chưa rõ tính trên RRP lúc mua hay giá máy lúc đổi.</li>
+    </ol></div>
+    <div class="card"><h3 style="margin-bottom:12px">File business case: cần sửa hoặc xác nhận</h3><ol>
+      <li><b>Ô N8</b> (Phí trung bình/đơn, cột Total) dùng <span class="name">=SUM(B8:M8)</span> nên ra 34.020.000. Nên là trung bình: 2.835.000.</li>
+      <li><b>Ô N6, N10</b> đang nhập tay. N6 nên là <span class="name">=N7/N5</span>.</li>
+      <li><b>Phí trung bình 2.835.000đ</b> là giả định chung; bảng phí thực tế từ 2.420.000đ (dòng e, 12 tháng) đến 14.029.000đ (DUO, 24 tháng), nên cơ cấu Band và kỳ hạn sẽ làm số này lệch.</li>
+      <li><b>Công thức phí BH:</b> số hợp đồng × 1.600.000 × 24%. Cần xác nhận 24% là tỷ lệ phí bảo hiểm sau hoa hồng trên giá TP.</li>
+    </ol></div>
+  </div>
+</section>
+</main>
+</div>
+<style>
+#bvapp{padding:8px 0 24px}
+#bvf{display:block;width:100%;min-height:80vh;border:0;background:transparent}
+</style>
+<div id="bvapp" hidden><iframe id="bvf" title="Demo quy trình Base VH KD27–KD31"></iframe></div>
+<script>
+{const g=id=>document.getElementById(id),f=g('bvf'),R=document.documentElement;
+ const theme=()=>{try{f.contentWindow&&f.contentWindow.postMessage({theme:R.dataset.theme||''},'*')}catch(e){}};
+ window.bvEnter=p=>{R.style.setProperty('--pc',p.color);['home','app','hcapp','btapp','npapp','hsapp'].forEach(i=>{const x=g(i);if(x)x.hidden=true});
+  g('bvapp').hidden=false;g('switch').hidden=false;g('ppill').hidden=false;g('ppill').innerHTML='<i></i>Quy trình nội bộ';
+  g('sub').textContent='Quy trình nội bộ · '+p.name;if(!f.getAttribute('src'))f.src='base-vh.html';scrollTo(0,0)};
+ f.addEventListener('load',theme);
+ const mo=new MutationObserver(theme);mo.observe(R,{attributes:true,attributeFilter:['data-theme']});
+ addEventListener('message',e=>{if(e.source!==f.contentWindow)return;const d=e.data||{};
+  if(d.bvh)f.style.height=Math.max(400,d.bvh)+'px';
+  if(d.bvhTop){const y=f.getBoundingClientRect().top+scrollY-80;if(scrollY>y)scrollTo({top:Math.max(0,y)})}});}
+</script>
+<style>
+#npapp{padding:8px 0 24px;max-width:1240px;margin:0 auto}
+#npf{display:block;width:100%;min-height:80vh;border:0;background:transparent}
+</style>
+<div id="npapp" hidden><iframe id="npf" title="Tổng hợp báo cáo nhắc phí"></iframe></div>
+<script>
+{const g=id=>document.getElementById(id),f=g('npf'),R=document.documentElement;let npdl=null;
+ try{if(window.claude&&claude.use)claude.use('downloads').then(d=>npdl=d).catch(()=>{})}catch(e){}
+ const theme=()=>{try{f.contentWindow&&f.contentWindow.postMessage({theme:R.dataset.theme||''},'*')}catch(e){}};
+ window.npEnter=p=>{R.style.setProperty('--pc',p.color);['home','app','hcapp','btapp','bvapp','hsapp'].forEach(i=>{const x=g(i);if(x)x.hidden=true});
+  g('npapp').hidden=false;g('switch').hidden=false;g('ppill').hidden=false;g('ppill').innerHTML='<i></i>Báo cáo định kỳ';
+  g('sub').textContent='Báo cáo định kỳ · '+p.name;if(!f.getAttribute('src'))f.src='nhac-phi.html';scrollTo(0,0)};
+ f.addEventListener('load',theme);
+ const npmo=new MutationObserver(theme);npmo.observe(R,{attributes:true,attributeFilter:['data-theme']});
+ addEventListener('message',async e=>{if(e.source!==f.contentWindow)return;const d=e.data||{};
+  if(d.nph)f.style.height=Math.max(500,d.nph)+'px';
+  if(d.npSave){const q=d.npSave;let r={id:q.id,ok:false,msg:''};
+   if(!npdl){r.msg='Trang này chưa tải được file, hãy thử lại sau giây lát.'}
+   else try{await npdl.save({filename:q.name,data:new Blob([q.data])});r.ok=true}catch(err){r.msg=err&&err.code==='declined'?'Đã hủy tải.':'Không tải được: '+(err&&(err.message||err.code))}
+   f.contentWindow.postMessage({npSaved:r},'*')}});}
+</script>
+<div id="hsapp" hidden style="padding:8px 0 24px;max-width:1240px;margin:0 auto"><iframe id="hsf" title="Tài liệu sản phẩm Toàn Cầu Health Cash" style="display:block;width:100%;min-height:85vh;border:0;background:transparent"></iframe></div>
+<script>
+{const g=id=>document.getElementById(id),f=g('hsf'),R=document.documentElement;
+ const theme=()=>{try{f.contentWindow&&f.contentWindow.postMessage({theme:R.dataset.theme||''},'*')}catch(e){}};
+ window.hsEnter=p=>{R.style.setProperty('--pc',p.color);['home','app','hcapp','btapp','bvapp','npapp'].forEach(i=>{const x=g(i);if(x)x.hidden=true});
+  g('hsapp').hidden=false;g('switch').hidden=false;g('ppill').hidden=false;g('ppill').innerHTML='<i></i>Tài liệu sản phẩm';
+  g('sub').textContent='Tài liệu sản phẩm · '+p.name;if(!f.getAttribute('src'))f.src='health-cash.html';scrollTo(0,0)};
+ f.addEventListener('load',theme);
+ const hsmo=new MutationObserver(theme);hsmo.observe(R,{attributes:true,attributeFilter:['data-theme']});
+ addEventListener('message',e=>{if(e.source!==f.contentWindow)return;const d=e.data||{};
+  if(d.hsh)f.style.height=Math.max(500,d.hsh)+'px';
+  if(typeof d.hsTop==='number')scrollTo({top:Math.max(0,f.getBoundingClientRect().top+scrollY+d.hsTop-80),behavior:'smooth'})});}
+</script>
+<dialog id="hcPw"><p style="margin:0 0 12px;font-size:15px">Nhập mật khẩu để mở khóa</p><input id="hcPwIn" class="inp" type="password" autocomplete="off" style="width:100%"><p id="hcPwErr" class="note" style="margin:8px 0 0;color:var(--no)"></p><div class="bar" style="justify-content:flex-end;margin-top:14px"><button class="b alt" id="hcPwNo" type="button">Hủy</button><button class="b" id="hcPwYes" type="button">Mở khóa</button></div></dialog>
+<dialog id="dlg"><p id="dmsg"></p><div class="bar" style="justify-content:flex-end;margin:0"><button class="b alt" id="dno">Hủy</button><button class="b" id="dyes">Đồng ý</button></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const W='FFFFFFFF',BLK='FF000000',LINK='FF0563C1',T4='FF4472C4',RED='FFC00000',YEL={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}};
+const D=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
+const isoD=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);return m?D(+m[1],+m[2],+m[3]):iso};
+const C=(h,w,o={})=>({h,w,...o});
+let cur=null,data={},branches=[],db=null,canWrite=false,dl=null,dirty=false,mcp=null,driveNote='';
+const R=()=>data[cur.id]||(data[cur.id]=[]);
+function ask(msg){return new Promise(res=>{const d=$('dlg');$('dmsg').textContent=msg;const done=v=>{d.close();res(v)};$('dyes').onclick=()=>done(true);$('dno').onclick=()=>done(false);d.oncancel=()=>res(false);d.showModal()})}
+function say(t,ms){document.querySelectorAll('.msg').forEach(m=>{m.textContent=t;m.classList.add('show')});clearTimeout(say.t);if(ms)say.t=setTimeout(()=>document.querySelectorAll('.msg').forEach(m=>m.classList.remove('show')),ms)}
+/* ===== Khai báo đối tác (thêm đối tác mới = thêm 1 mục vào PARTNERS) ===== */
+function lookup(br){
+  br=String(br||'').trim();if(!br)return null;
+  const f=k=>branches.find(b=>String(b[0]).trim()===k);
+  let m=f(br);if(!m&&/^\d{1,2}$/.test(br))m=f(br.padStart(3,'0'));
+  return m?String(m[1]).trim():null;
+}
+const nameOf=c=>{const m=branches.find(b=>String(b[1]).trim()===c);return m?String(m[2]).trim():''};
+const PARTNERS=[
+{id:'tpb',name:'TPBank',code:'TPB',color:'#7b2d8e',branch:true,folder:'1PSREOmWtm7kkBL2UlKy14P5JgFGwxc6u',folderName:'Record/TPB',
+ desc:'13 cột: Mã NV, MISCODE, Họ tên, SĐT, Ngày sinh, Phòng ban, Line, BR Code, Chức danh, Đơn vị cấp 1, Đơn vị cấp 2, Email, Tên đăng nhập. Có danh mục chi nhánh để tra code.',
+ cols:['Mã NV','MISCODE','Họ tên','SĐT','Ngày sinh','Phòng ban','Line','BR Code','Chức danh','Đơn vị cấp 1','Đơn vị cấp 2','Email','Tên đăng nhập'],
+ dateCol:4,hdr:/mã\s*nv/i,extra:['Code CN','Tên chi nhánh','Check'],ctr:k=>'counters/d'+k,
+ check(r){const code=lookup(r[7]);if(!code)return{code:'',name:'',s:'Không có BR'};const name=nameOf(code);return{code,name,s:name.toLowerCase()===String(r[9]||'').trim().toLowerCase()?'OK':'NO'}},
+ xt:k=>[k.code,k.name,k.s],
+ sheets:info=>[
+  {name:'Nhân viên_Kenh Chi nhánh',table:'Table2',zoom:130,src:1,last:n=>Math.max(201,n),
+   cols:[C('Mã NV',12),C('MISSCODE',14.9),C('Họ tên',33.4),C('Chức vụ',13,{hid:1}),C('Email',23,{lk:1}),C('Giới tính',12.9,{y:1}),C('Ngày sinh',14.4,{nf:'m/d/yyyy'}),C('Điện thoại',23,{lk:1}),C('Tên đăng nhập',0,{lk:1}),C('Partner code',17.9,{hid:1,y:1}),C('Mật khẩu',10.9,{hid:1,y:1,lk:1}),C('Is Active',9.3,{hid:1,y:1})],
+   rows:info.map(o=>[o.r[0],o.r[1],o.r[2],o.r[8],o.r[11],'MALE',isoD(o.r[4]),o.r[3],o.r[12],'TPBANK','TPB@1234',null])},
+  {name:'Mapping NV - Hinh thức kD',state:'hidden',tab:'FFFF0000',short:1,rows:[],cols:[C('Mã NV',11.3),C('Họ tên',25.3),C('Email',26.3),C('Tên đăng nhập',0),C('Partner code',17.1),C('Mã hình thức kinh doanh',24),C('Tên hình thức kinh doanh',26.3)]},
+  {name:'Mapping nhân viên+ Chi nhánh',table:'Table3',zoom:115,src:1,last:n=>Math.max(201,n),
+   cols:[C('BR_code_text',15.9,{hl:1}),C('Mã NV',12),C('MISSCODE',12.9),C('Họ tên',36),C('Vị trí công việc',16.4,{y:1,hl:1}),C('Email',23,{lk:1}),C('Tên đăng nhập',0,{lk:1}),C('Partner code',14.7,{y:1}),C('Là chi nhánh mặc định',23,{y:1})],
+   rows:info.map(o=>[o.k.code,o.r[0],o.r[1],o.r[2],'SALES',o.r[11],o.r[12],'TPBANK',1])},
+  {name:'Mappinng NV - Nhóm ng Dùng',table:'Table4',src:1,last:n=>Math.max(201,n),
+   cols:[C('Mã NV',11.3),C('MISSCODE',13.7),C('Họ tên',25.3),C('Email',47,{lk:1}),C('Tên đăng nhập',50,{lk:1}),C('Partner code',19,{y:1}),C('Mã nhóm người dùng',22.3,{y:1}),C('Tên nhóm người dùng',22.9,{y:1})],
+   rows:info.map(o=>[o.r[0],o.r[1],o.r[2],o.r[11],o.r[12],'TPBANK','SALES','Cán bộ bán'])},
+  {name:'Input data',table:'Table1',hf:{name:'Calibri',size:10,bold:true,color:{argb:W}},last:n=>Math.max(201,n),
+   cols:[C('Mã NV',10.9,{nf:'@',hc:T4}),C('MISCODE',12.7,{hc:T4}),C('Họ tên',19,{hc:T4}),C('SĐT',15.3,{hc:T4}),C('Ngày sinh',13,{nf:'mm-dd-yy',hc:T4}),C('Phòng ban',13.7,{hc:T4}),C('Line',8.9,{al:'center',hc:T4}),C('BR Code',12,{nf:'@',hc:T4}),C('Chức danh',13.7,{hc:T4}),C('Đơn vị cấp 1',22.4,{hc:T4}),C('Đơn vị cấp 2',27.9,{hc:T4}),C('Email',20.4,{hc:T4}),C('Tên đăng nhập',16.9,{hc:T4}),C('Code',16.4,{al:'center',hc:RED}),C('Detail',27.9,{hc:RED,hl:1}),C('Check',11.3,{hc:T4,hl:1})],
+   rows:info.map(o=>[...o.r.slice(0,4),isoD(o.r[4]),...o.r.slice(5,13),o.k.code,o.k.name,o.k.s==='OK'?'OK':'NO']),
+   after(ws){ws.getColumn(17).width=9.1;
+    [[18,'BranchCodeForManage',19.4],[19,'code',20.3],[20,'name',57]].forEach(([c,h,w])=>{ws.getColumn(c).width=w;const x=ws.getCell(1,c);x.value=h;x.font={name:'Calibri',size:10}});
+    branches.forEach((b,i)=>[0,1,2].forEach(j=>{const x=ws.getCell(i+2,18+j);x.value=String(b[j]??'');x.font={name:'Times New Roman',size:10};if(j===0)x.numFmt='@'}))}}
+ ]},
+{id:'klb',name:'Kienlongbank (KLB)',code:'KLB',color:'#0b7a43',branch:false,folder:'1a1bjYXC_7dcTotKOLkrkOn0zbZJubioq',folderName:'Record/KLB',
+ desc:'8 cột: Đơn vị kinh doanh, Mã CN, Khu vực, Mã NV, Họ tên, Chức vụ, Email, Nhóm quyền. Mã chi nhánh được thêm tiền tố KLB_, không cần danh mục chi nhánh.',
+ cols:['Đơn vị kinh doanh','Mã CN','Khu vực','Mã NV','Họ tên','Chức vụ','Email','Nhóm quyền'],
+ dateCol:-1,hdr:/đơn\s*vị/i,extra:['BR code','Check'],ctr:k=>'counters/klb_d'+k,
+ check(r){const ok=r[1]&&r[3]&&r[4]&&/^\S+@\S+\.\S+$/.test(r[6]);return{code:r[1]?'KLB_'+r[1]:'',name:r[0],s:ok?'OK':'Thiếu/sai dữ liệu'}},
+ xt:k=>[k.code,k.s],
+ sheets:info=>{const T='Tahoma',CB='Calibri',S='Segoe UI';return[
+  {name:'Nhân viên_Kenh Chi nhánh',filter:n=>'A1:J'+n,
+   cols:[C('Mã NV',12,{fn:T}),C('MISSCODE',14.9,{fn:T}),C('Họ tên',33.6,{fn:T}),C('Chức vụ',13,{fn:T}),C('Email',23,{fn:CB,lk:1}),C('Giới tính',12.9,{y:1}),C('Ngày sinh',14.4,{y:1,nf:'mm-dd-yy'}),C('Điện thoại',23,{fn:CB,lk:1}),C('Tên đăng nhập',0,{fn:CB,lk:1}),C('Partner code',17.9,{y:1}),C('Mật khẩu',10,{y:1,fn:CB,lk:1}),C('Is Active',9.3,{y:1})],
+   rows:info.map(o=>[o.r[3],o.r[3],o.r[4],o.r[5],o.r[6],'MALE',D(2000,1,1),o.r[6],o.r[6],'KLBANK','KLB@1234',1])},
+  {name:'Mapping NV - Hinh thức kD',tab:'FFFF0000',short:1,rows:[],cols:[C('Mã NV',11.3),C('Họ tên',25.3),C('Email',26.3),C('Tên đăng nhập',0),C('Partner code',17.1),C('Mã hình thức kinh doanh',24),C('Tên hình thức kinh doanh',26.3)]},
+  {name:'Mapping nhân viên+ Chi nhánh',zoom:115,
+   cols:[C('BR_code_text',14.3,{hl:1,fn:S}),C('Mã NV',12,{fn:T}),C('MISSCODE',0,{fn:T}),C('Họ tên',36,{fn:T}),C('Vị trí công việc',15,{hl:1,fn:S,y:1}),C('Email',23,{fn:CB,lk:1}),C('Tên đăng nhập',0,{fn:CB,lk:1}),C('Partner code',13.3,{y:1,fn:S}),C('Là chi nhánh mặc định',21.7,{y:1,fn:S})],
+   rows:info.map(o=>['KLB_'+o.r[1],o.r[3],o.r[3],o.r[4],'KLB_SALES',o.r[6],o.r[6],'KLBANK',1])},
+  {name:'Mappinng NV - Nhóm ng Dùng',
+   cols:[C('Mã NV',11.3,{fn:T}),C('MISSCODE',13.7,{fn:T}),C('Họ tên',25.3,{fn:T}),C('Email',47,{fn:CB,lk:1}),C('Tên đăng nhập',50,{fn:CB,lk:1}),C('Partner code',19,{y:1}),C('Mã nhóm người dùng',20.4,{y:1}),C('Tên nhóm người dùng',21,{y:1})],
+   rows:info.map(o=>[o.r[3],o.r[3],o.r[4],o.r[6],o.r[6],'KLBANK','KLB_SALES','Nhân viên'])},
+  {name:'Input data',tab:'FF70AD47',hwrap:0,
+   cols:[C('Đơn vị kinh doanh',29.4,{al:'center'}),C('Mã CN',10.7,{nf:'@',al:'center'}),C('Khu vực',8.4,{al:'center'}),C('Mã NV',6.7,{al:'center'}),C('Họ tên',20,{al:'center'}),C('Chức vụ',12.4,{al:'center'}),C('Email',24.9,{al:'center',lk:1}),C('Nhóm quyền',14,{al:'center'})],
+   rows:info.map(o=>o.r.map((v,i)=>i===2&&/^\d+$/.test(v)?Number(v):v))}
+ ]}},
+{id:'hc',kind:'hc',name:'Home Credit',code:'HC',color:'#d4281f',branch:false,folder:'152uz3cUGeakOFSydC5Cks1AGa31-fSUT',folderName:'RP_HOME_MONTHLY/Luu_tru_bao_cao_tong_hop',
+ desc:'Báo cáo claim hàng tháng: tải file CI, TWI, PPI để tự gộp theo mẫu REPORT CLAIM HOMECREDIT, tự lưu phiên bản và tải về.',
+ cols:[],extra:[],ctr:k=>'counters/hc_d'+k},
+{id:'np',kind:'hc',sub:'np',name:'Nhắc phí',code:'NP',color:'#00463c',branch:false,
+ desc:'Gộp DS hợp đồng chưa thanh toán, lọc theo Report thống kê (bỏ Tạo mới, Chấm dứt HĐ), đối chiếu Hạch toán theo Policy No và xuất Excel theo mẫu OPS.',
+ cols:[],extra:[],ctr:k=>'counters/np_d'+k},
+{id:'bolt',kind:'doc',name:'bolttech × Điện Máy Xanh',code:'BOLT',color:'#0e8a83',branch:false,
+ desc:'iProtec+ tích hợp AppleCare (ACS): các bên tham gia, bảng phí, quyền lợi, 46 thuật ngữ, số liệu business case và các điểm cần làm rõ.',
+ cols:[],extra:[],ctr:k=>'counters/bolt_d'+k},
+{id:'hcash',kind:'doc',sub:'hcash',name:'Toàn Cầu Health Cash',code:'HCS',color:'#c76b00',branch:false,
+ desc:'Sản phẩm sức khỏe chi trả khoán 499k/6 tháng: quyền lợi, điều kiện, kênh bán bộ kit, bồi thường trực tuyến (chứng từ, SLA), định hướng hệ thống SYS_T và các vấn đề mở.',
+ cols:[],extra:[],ctr:k=>'counters/hcs_d'+k},
+{id:'bvh',kind:'flow',name:'Quy trình Base VH (KD27–KD31)',code:'BVH',color:'#0550a3',branch:false,
+ desc:'Demo tương tác: cấp đơn Xe/Nhà qua Zalo OA, nhắc thu phí, SĐBS và hoàn phí, triển khai đối tác mới, chào phí. Mỗi bước có màn hình mẫu đã điền dữ liệu.',
+ cols:[],extra:[],ctr:k=>'counters/bvh_d'+k}
+];
+/* ===== Dựng file Excel theo mẫu của từng đối tác ===== */
+function mkSheet(wb,s){
+  const ws=wb.addWorksheet(s.name,{views:[{zoomScale:s.zoom||100}]});
+  if(s.state)ws.state=s.state; if(s.tab)ws.properties.tabColor={argb:s.tab};
+  const cols=s.cols,n=cols.length,rows=s.rows;
+  if(s.table&&rows.length)ws.addTable({name:s.table,ref:'A1',headerRow:true,totalsRow:false,style:{theme:null,showRowStripes:true},columns:cols.map(c=>({name:c.h,filterButton:true})),rows:rows.map(r=>r.slice(0,n))});
+  else{cols.forEach((c,i)=>ws.getCell(1,i+1).value=c.h);rows.forEach((r,i)=>r.slice(0,n).forEach((v,j)=>{if(v!==null&&v!=='')ws.getCell(i+2,j+1).value=v}))}
+  if(s.filter&&rows.length)ws.autoFilter=s.filter(rows.length+1);
+  const last=s.short?1:(s.last?s.last(rows.length+1):rows.length+1);
+  cols.forEach((c,i)=>{
+    const col=ws.getColumn(i+1);if(c.w)col.width=c.w;if(c.hid)col.hidden=true;
+    const h=ws.getCell(1,i+1);
+    h.font=s.hf||{name:'Tahoma',size:10,bold:true,color:{argb:W}};
+    h.fill={type:'pattern',pattern:'solid',fgColor:{argb:c.hc||'FF0070C0'}};
+    h.alignment={horizontal:c.hl?'left':'center',vertical:'center',wrapText:s.hwrap!==0};
+    for(let r=2;r<=last;r++){const x=ws.getCell(r,i+1);
+      x.font={name:c.fn||'Times New Roman',size:10,color:{argb:c.lk?LINK:BLK}};
+      if(c.y)x.fill=YEL;if(c.nf)x.numFmt=c.nf;if(c.al)x.alignment={horizontal:c.al}}
+  });
+  if(s.src){const k=n+1;ws.getColumn(k).width=102.9;const h=ws.getCell(1,k);h.value='SourceRow';h.font={name:'Tahoma',size:10,color:{argb:W}};
+    for(let r=2;r<=last;r++)ws.getCell(r,k).font={name:'Times New Roman',size:10,color:{argb:BLK}};
+    rows.forEach((_,i)=>ws.getCell(i+2,k).value=i+2)}
+  if(s.after)s.after(ws);
+}
+async function buildWB(p,rows){
+  const wb=new ExcelJS.Workbook();
+  const info=rows.map(r=>({r,k:p.check(r)}));
+  p.sheets(info).forEach(s=>mkSheet(wb,s));
+  return new Uint8Array(await wb.xlsx.writeBuffer());
+}
+/* ===== Giao diện chọn đối tác ===== */
+const PGROUPS=[['import','Import dữ liệu nhân sự','Dán dữ liệu, kiểm tra trùng và xuất file import theo mẫu đối tác','Chọn đối tác này →'],['hc','Báo cáo định kỳ','Gộp file báo cáo theo mẫu và lưu phiên bản','Mở báo cáo →'],['doc','Tài liệu sản phẩm','Tra cứu phí, quyền lợi và thuật ngữ của sản phẩm đối tác','Mở tài liệu →'],['flow','Quy trình nội bộ','Mô phỏng quy trình vận hành trên Base Workflow, bấm từng bước để xem','Mở demo →']];
+$('pgrid').innerHTML=PGROUPS.map(([k,t,d,go])=>{const ps=PARTNERS.filter(p=>(p.kind||'import')===k);if(!ps.length)return'';return '<div class="pgroup"><div class="pghead"><h3>'+esc(t)+'</h3><span class="note" style="margin:0">'+esc(d)+'</span></div><div class="plist">'+ps.map(p=>'<button class="prow" style="--pc:'+p.color+'" data-p="'+p.id+'"><span class="pbadge">'+esc(p.code)+'</span><span class="pinfo"><strong>'+esc(p.name)+'</strong><span class="note" style="margin:0">'+esc(p.desc)+'</span></span><span class="pgo" aria-hidden="true">›</span></button>').join('')+'</div></div>'}).join('');
+$('pgrid').onclick=e=>{const b=e.target.closest('[data-p]');if(b)pick(b.dataset.p)};
+/* ===== Menu trái ===== */
+$('side').innerHTML='<div class="sbrand"><b>TC</b><span><strong>PHERO TASK</strong><small>Toàn Cầu Insurance</small></span></div><button class="sit" data-home="1" aria-current="page">Trang chủ</button>'+PGROUPS.map(([k,t])=>{const ps=PARTNERS.filter(p=>(p.kind||'import')===k);if(!ps.length)return'';return '<div class="slab">'+esc(t)+'</div>'+ps.map(p=>'<button class="sit" data-sp="'+p.id+'" style="--c:'+p.color+'"><i></i><span>'+esc(p.name)+'</span><em>'+esc(p.code)+'</em></button>').join('')}).join('')+'<div class="sfoot">Bấm một mục để mở. Trang chủ để quay lại danh sách.</div>';
+function markSide(id){document.querySelectorAll('#side .sit').forEach(b=>{const on=id?b.dataset.sp===id:!!b.dataset.home;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+$('side').onclick=e=>{const b=e.target.closest('.sit');if(!b)return;if(b.dataset.home){if(cur)$('switch').click();else markSide(null)}else{if(cur&&cur.id!==b.dataset.sp)$('switch').click();pick(b.dataset.sp)}window.scrollTo(0,0)};
+/* ===== Thanh bước + tóm tắt phiên ===== */
+let pf='all';
+function updSteps(n,nd){
+  const hasD=cur&&!!KEYS[cur.id];
+  const st=[['ok','Chọn đối tác'],[n?'ok':'on','Nhập dữ liệu'],[!n?'':(nd?'on':'ok'),nd?'Kiểm tra ('+nd+' dòng trùng)':'Kiểm tra'],[n&&!nd?'on':'','Xuất & lưu']];
+  $('steps').innerHTML=st.map(([c,t],i)=>(i?'<span class="sl '+(st[i-1][0]==='ok'&&c?'ok':'')+'"></span>':'')+'<div class="st '+c+'"'+(c==='on'?' aria-current="step"':'')+'><b>'+(c==='ok'?'✓':i+1)+'</b><span>'+esc(t)+'</span></div>').join('');
+  $('fchips').innerHTML=n&&hasD?[['all','Tất cả ('+n+')'],['ok','Hợp lệ ('+(n-nd)+')'],['bad','Cần sửa ('+nd+')']].map(([k,t])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(pf===k)+'">'+t+'</button>').join(''):'';
+  $('prev').dataset.f=n&&hasD?pf:'all';
+  const nx=$('next').textContent;
+  $('sum').innerHTML='<strong style="display:block;font-size:15px;margin-bottom:12px">Tóm tắt phiên</strong><dl><dt>Đối tác</dt><dd>'+esc(cur.name)+'</dd><dt>Số dòng</dt><dd>'+n+'</dd>'+(hasD?'<dt>Dòng trùng</dt><dd style="color:'+(nd?'var(--no)':'var(--ok)')+'">'+nd+'</dd>':'')+'<dt>File sẽ xuất</dt><dd class="name" id="sumNext" style="font-weight:500;font-size:12.5px">'+esc(nx)+'</dd><dt>Lưu Drive</dt><dd>'+esc(cur.folderName||'—')+'</dd></dl><p class="note" style="margin:14px 0 0">'+(n?(nd?'Xem các dòng trùng ở nút Cần sửa, xóa hoặc sửa rồi xuất.':'Dữ liệu sẵn sàng. Bấm Xuất Excel bên dưới bảng.'):'Dán dữ liệu hoặc chọn file Excel để bắt đầu.')+'</p>';
+}
+$('fchips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;pf=b.dataset.f;renderPrev()};
+function pick(id){
+  cur=PARTNERS.find(p=>p.id===id);markSide(id);pf='all';if(cur.sub==='hcash'){window.hsEnter(cur);return}if(cur.sub==='np'){window.npEnter(cur);return}if(cur.kind==='hc'){hcEnter();return}if(cur.kind==='doc'){window.btEnter(cur);return}if(cur.kind==='flow'){window.bvEnter(cur);return}
+  document.documentElement.style.setProperty('--pc',cur.color);
+  $('home').hidden=true;$('app').hidden=false;$('switch').hidden=false;
+  $('ppill').hidden=false;$('ppill').innerHTML='<i></i>Đối tác: '+esc(cur.name);
+  $('sub').textContent='Import Data · Đang làm việc với '+cur.name;
+  $('hint').textContent='Dán từ Excel theo đúng thứ tự cột của sheet Input data ('+cur.cols.length+' cột): '+cur.cols.join(', ')+'. Dòng tiêu đề có hay không đều được.';
+  $('export').textContent='Xuất Excel - '+cur.code;
+  $('tabB').hidden=!cur.branch;
+  $('drvn').textContent=cur.folderName;
+  $('tabS').hidden=!KEYS[cur.id];$('skipdupl').hidden=!KEYS[cur.id];$('sq').value='';tab('t1');renderPrev();refreshNext();renderB();if(cur.branch)loadB();if(KEYS[cur.id])loadStaff();
+}
+$('switch').onclick=()=>{markSide(null);cur=null;$('app').hidden=true;$('hcapp').hidden=true;$('btapp').hidden=true;$('bvapp').hidden=true;$('npapp').hidden=true;$('hsapp').hidden=true;$('home').hidden=false;$('switch').hidden=true;$('ppill').hidden=true;$('ppill').innerHTML='';$('sub').textContent='Import Data · Chọn đối tác để bắt đầu';document.documentElement.style.removeProperty('--pc')};
+function tab(t){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$('steps').hidden=t!=='t1';['t1','t2','t3','t4'].forEach(s=>$(s).hidden=s!==t);if(t==='t3')loadHist();if(t==='t4'){renderS();loadSlog()}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+/* ===== Nhập dữ liệu ===== */
+function toISO(v){
+  if(v instanceof Date&&!isNaN(v))return v.getFullYear()+'-'+pad(v.getMonth()+1)+'-'+pad(v.getDate());
+  let s=String(v??'').trim();if(!s)return'';
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
+  m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);if(m)return m[3]+'-'+pad(m[2])+'-'+pad(m[1]);
+  return s;
+}
+const fmtD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[3]+'/'+m[2]+'/'+m[1]:s};
+function normRow(a){return cur.cols.map((_,i)=>i===cur.dateCol?toISO(a[i]):String(a[i]??'').trim())}
+function addRows(list){
+  list=list.filter(a=>a.some(c=>String(c??'').trim()!==''));if(!list.length)return;
+  if(cur.hdr.test(String(list[0][0]??'')))list.shift();
+  const wd=a=>{let n=a.length;while(n&&String(a[n-1]??'').trim()==='')n--;return n};
+  const w=Math.max(0,...list.map(wd)),n=cur.cols.length;
+  if(w!==n){
+    const o=PARTNERS.find(x=>x!==cur&&x.cols.length===w);
+    if(o){say('Dữ liệu có '+w+' cột, giống mẫu của '+o.name+' chứ không phải '+cur.name+' ('+n+' cột). Hãy kiểm tra bạn đã chọn đúng đối tác chưa. Dữ liệu chưa được thêm.');return}
+    if(w>n){say('Dữ liệu có '+w+' cột, nhiều hơn mẫu '+cur.name+' ('+n+' cột). Dữ liệu chưa được thêm.');return}
+  }
+  R().push(...list.map(normRow));renderPrev();
+  if(KEYS[cur.id]){const d=dupCalc(R(),cur.id),nd=d.filter(m=>m.length).length;if(nd)say('Phát hiện '+nd+' dòng trùng lặp (đánh dấu đỏ ở cột Trùng lặp). Tích "Bỏ qua dòng trùng khi xuất" nếu muốn loại các dòng này khỏi file import.')}
+}
+function renderPrev(){
+  if(!cur)return;
+  const rs=R(),hasD=!!KEYS[cur.id],dups=hasD?dupCalc(rs,cur.id):[];
+  const h='<tr><th></th>'+cur.cols.concat(cur.extra.slice(0,-1)).map(c=>'<th>'+c+'</th>').join('')+(hasD?'<th>Trùng lặp</th>':'')+'</tr>';
+  const b=rs.map((r,i)=>{const k=cur.check(r);const ex=cur.xt(k);const dm=hasD?dups[i]:[];
+    return '<tr class="'+(dm.length?'bad':'')+'"><td><button class="x" data-i="'+i+'" title="Xóa dòng" aria-label="Xóa dòng">×</button></td>'+
+    r.map((v,j)=>'<td data-label="'+esc(cur.cols[j])+'">'+esc(j===cur.dateCol?fmtD(v):v)+'</td>').join('')+
+    ex.slice(0,-1).map((v,j)=>'<td data-label="'+esc(cur.extra[j])+'">'+esc(v)+'</td>').join('')+
+    (hasD?'<td data-label="Trùng lặp">'+(dm.length?'<span class="pill no">'+esc(dm.join('; '))+'</span>':'<span class="pill ok">OK</span>')+'</td>':'')+'</tr>'}).join('');
+  $('prev').innerHTML=h+(b||'<tr><td colspan="'+(cur.cols.length+cur.extra.length+1)+'" class="note" style="padding:20px">Chưa có dữ liệu cho '+esc(cur.name)+'. Dán nội dung ở trên rồi bấm Đọc dữ liệu đã dán.</td></tr>');
+  const nd=dups.filter(m=>m.length).length;
+  $('stat').textContent=rs.length?rs.length+' dòng'+(hasD?', '+nd+' dòng trùng':''):'';
+  $('export').disabled=!rs.length;
+  updSteps(rs.length,nd);
+}
+$('prev').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){R().splice(+i,1);renderPrev()}};
+$('parse').onclick=()=>{const t=$('paste').value.replace(/\r/g,'');if(!t.trim()){say('Chưa có nội dung để đọc.',3000);return}addRows(t.split('\n').map(l=>l.split('\t')));$('paste').value=''};
+$('clear').onclick=async()=>{if(!R().length||await ask('Xóa toàn bộ dữ liệu đã nhập của '+cur.name+'?')){data[cur.id]=[];renderPrev()}};
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+    const ws=wb.Sheets['Input data']||wb.Sheets[wb.SheetNames[0]];
+    addRows(XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}))}
+  catch(x){say('Không đọc được file Excel: '+x.message)}
+  e.target.value='';
+};
+/* ===== Số thứ tự file, lưu file, Drive ===== */
+const dayKey=()=>{const d=new Date();return pad(d.getDate())+pad(d.getMonth()+1)+pad(d.getFullYear()%100)};
+async function nextSeq(){
+  const k=dayKey();let n=0;
+  try{n=+localStorage.getItem('seq_'+cur.id+k)||0}catch(e){}
+  if(db){try{const s=await db.doc(cur.ctr(k)).get();if(s.exists)n=Math.max(n,+s.data().n||0)}catch(e){}}
+  return n+1;
+}
+async function saveSeq(p,n){
+  const k=dayKey();try{localStorage.setItem('seq_'+p.id+k,n)}catch(e){}
+  if(db&&canWrite){try{await db.doc(p.ctr(k)).set({n})}catch(e){}}
+}
+async function refreshNext(){if(!cur)return;const p=cur,n=await nextSeq();if(cur===p){const nm=p.code+'_'+dayKey()+'_'+pad(n)+'.xlsx';$('next').textContent=nm;const sn=$('sumNext');if(sn)sn.textContent=nm;const hn=$('hcNext');if(hn)hn.textContent=nm}}
+async function driveSave(p,name,buf){
+  if(!mcp||(p.kind!=='hc'&&!$('drv').checked))return;
+  try{
+    const u=new Uint8Array(buf);let bin='';
+    for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+    await mcp.callTool('Google Drive','create_file',{title:name,parentId:p.folder,contentMimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',disableConversionToGoogleType:true,base64Content:btoa(bin)});
+    driveNote='Đã lưu bản sao vào Google Drive ('+p.folderName+').';
+  }catch(e){
+    const m={approval_required:'cần bạn cho phép trang dùng Google Drive (claude.ai sẽ hỏi khi trang mở trong ứng dụng).',needs_reauth:'cần kết nối lại Google Drive trong Cài đặt, mục Connectors của Claude.',server_not_connected:'bạn chưa thêm Google Drive trong Cài đặt, mục Connectors của Claude.',not_in_manifest:'bạn chưa cho phép trang dùng Google Drive.',blocked_by_policy:'tổ chức của bạn chặn Google Drive.',tool_error:'Google Drive từ chối, có thể bạn chưa có quyền ghi vào thư mục '+p.folderName+'.',selection_required:'bạn có nhiều kết nối Google Drive, hãy chọn một kết nối.'};
+    driveNote='Chưa lưu được lên Google Drive: '+(m[e.code]||'chưa rõ file đã lên chưa, hãy kiểm tra thư mục trước khi xuất lại.')+' File vẫn đã được tải về máy.';
+  }
+}
+async function saveFile(name,buf,p,toDrive){
+  driveNote='';
+  if(!dl){say('Trình duyệt này không hỗ trợ lưu file từ trang. Hãy mở trang trong ứng dụng Claude.');return false}
+  try{await dl.save({filename:name,data:buf});if(toDrive)await driveSave(p,name,buf);return true}
+  catch(e){if(e.code!=='declined')say('Không lưu được file: '+(e.message||e.code));return false}
+}
+$('export').onclick=async()=>{
+  const p=cur;let d=R();
+  const hasD=!!KEYS[p.id];let dups=hasD?dupCalc(d,p.id):[];
+  if(hasD&&$('skipdup').checked){const keep=d.filter((r,i)=>!dups[i].length);if(keep.length<d.length)say('Đã loại '+(d.length-keep.length)+' dòng trùng khỏi file import.',6000);d=keep;dups=dupCalc(d,p.id)}
+  if(!d.length){say('Không còn dòng nào để xuất.',4000);return}
+  const dl2=hasD?d.map((r,i)=>dups[i].length?'- '+(r[KEYS[p.id][0][0]]||'(trống)')+': '+dups[i].join('; '):'').filter(Boolean):[];
+  if(!(await ask('Xuất file cho đối tác '+p.name+' ('+d.length+' dòng)?'+(dl2.length?'\n\nCẢNH BÁO: '+dl2.length+' dòng trùng lặp vẫn nằm trong file:\n'+dl2.slice(0,8).join('\n')+(dl2.length>8?'\n... và '+(dl2.length-8)+' dòng khác':''):''))))return;
+  const n=await nextSeq(),name=p.code+'_'+dayKey()+'_'+pad(n)+'.xlsx';
+  let buf;try{buf=await buildWB(p,d)}catch(e){say('Lỗi khi tạo file Excel: '+(e.message||e));return}
+  if(!(await saveFile(name,buf,p,true)))return;
+  await saveSeq(p,n);
+  if(hasD&&db&&canWrite)await upsertStaff(p.id,d,name);
+  if(db&&canWrite){
+    try{const doc={name,p:p.id,ts:Date.now(),count:d.length};
+      if(JSON.stringify(d).length<230000)doc.rows=d;
+      await db.collection('exports').add(doc)}catch(e){say('Đã xuất file nhưng chưa lưu được lịch sử: '+(e.code||e.message))}
+  }
+  say('Đã xuất '+name+' ('+d.length+' dòng). '+driveNote,9000);if(cur===p)refreshNext();
+};
+/* ===== Danh mục chi nhánh (TPBank) ===== */
+function renderB(){
+  const q=$('bq').value.trim().toLowerCase();
+  const idx=branches.map((b,i)=>i).filter(i=>!q||branches[i].join(' ').toLowerCase().includes(q));
+  $('btab').innerHTML='<tr><th></th><th>BranchCodeForManage</th><th>code</th><th>name</th></tr>'+idx.map(i=>
+    '<tr><td><button class="x" data-i="'+i+'" title="Xóa dòng" aria-label="Xóa dòng">×</button></td>'+
+    [0,1,2].map(c=>'<td data-label="'+['BranchCodeForManage','code','name'][c]+'"><input data-i="'+i+'" data-c="'+c+'" value="'+esc(branches[i][c])+'"></td>').join('')+'</tr>').join('');
+  $('bcount').textContent=idx.length+' / '+branches.length+' dòng'+(dirty?' - có thay đổi chưa lưu':'');
+}
+$('btab').oninput=e=>{const t=e.target;if(t.dataset.c!==undefined){branches[+t.dataset.i][+t.dataset.c]=t.value;dirty=true;$('bcount').textContent=$('bcount').textContent.replace(/ - có.*/,'')+' - có thay đổi chưa lưu'}};
+$('btab').onclick=e=>{const i=e.target.dataset.i;if(e.target.className==='x'&&i!==undefined){branches.splice(+i,1);dirty=true;renderB();renderPrev()}};
+$('btab').onchange=()=>renderPrev();
+$('bq').oninput=renderB;
+$('badd').onclick=()=>{$('bq').value='';branches.unshift(['','','']);dirty=true;renderB();const f=$('btab').querySelector('input');if(f)f.focus()};
+async function loadB(){
+  if(!db)return;
+  try{const s=await db.doc('config/branches').get();branches=s.exists?(s.data().rows||[]):[];dirty=false;renderB();renderPrev();if(!$('t4').hidden)renderS();
+    if(!branches.length)say('Danh mục chi nhánh đang trống. Vào tab Danh mục chi nhánh để thêm dòng.')}
+  catch(e){say('Không tải được danh mục chi nhánh: '+(e.code||e.message))}
+}
+$('breload').onclick=async()=>{if(!dirty||await ask('Bỏ các thay đổi chưa lưu và tải lại?'))loadB()};
+$('bsave').onclick=async()=>{
+  if(!db){say('Chưa kết nối được nơi lưu chung. Danh mục chỉ có hiệu lực trong phiên này.');return}
+  const clean=branches.filter(b=>b.some(x=>String(x).trim()));
+  try{await db.doc('config/branches').set({rows:clean,updated:Date.now()});branches=clean;dirty=false;renderB();renderPrev();say('Đã lưu '+clean.length+' dòng danh mục chi nhánh.',5000)}
+  catch(e){say('Bạn chưa có quyền lưu danh mục chung ('+(e.code||e.message)+'). Thay đổi chỉ áp dụng trong phiên này.')}
+};
+/* ===== Quản lý nhân sự (TPBank, KLB) ===== */
+const KEYS={tpb:[[0,'Mã NV'],[1,'MISCODE'],[3,'SĐT'],[11,'Email'],[12,'Tên đăng nhập']],klb:[[3,'Mã NV'],[6,'Email']]};
+const STAFF={},STAFFLOAD={};
+const nk=(f,v)=>{v=String(v??'').trim().toLowerCase();return f==='SĐT'?v.replace(/\D/g,''):v};
+const sid=(pid,v)=>pid+'_'+String(v).trim().replace(/[^\w.-]/g,'_');
+function dupCalc(rows,pid){
+  const K=KEYS[pid];if(!K)return rows.map(()=>[]);
+  const idx=K.map(()=>new Map());
+  (STAFF[pid]||[]).forEach(s=>K.forEach(([c,f],j)=>{const v=nk(f,s.row[c]);if(v&&!idx[j].has(v))idx[j].set(v,s.row[K[0][0]])}));
+  const seen=K.map(()=>new Map());
+  return rows.map((r,i)=>{const m=[],id=nk('Mã NV',r[K[0][0]]);
+    K.forEach(([c,f],j)=>{const v=nk(f,r[c]);if(!v)return;
+      if(idx[j].has(v)){const o=idx[j].get(v);if(j===0)m.push('Mã NV đã có trong danh sách nhân sự');else if(nk('Mã NV',o)!==id)m.push('Trùng '+f+' với NV '+o)}});
+    return m});
+}
+function dupAll(list,pid){
+  const K=KEYS[pid],res=list.map(()=>[]);
+  K.forEach(([c,f])=>{const g=new Map();list.forEach((s,i)=>{const v=nk(f,s.row[c]);if(!v)return;if(!g.has(v))g.set(v,[]);g.get(v).push(i)});
+    g.forEach(a=>{if(a.length>1)a.forEach(i=>res[i].push('Trùng '+f+' ('+a.length+' người)'))})});
+  return res;
+}
+const CH=1000,CHN={};
+const b64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function gzEnc(o){const st=new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'));return b64(new Uint8Array(await new Response(st).arrayBuffer()))}
+async function gzDec(t){const st=new Blob([unb64(t)]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(st).text())}
+const SCOL='staffpk';
+async function persist(pid,set){
+  if(!db||!canWrite)return false;const list=STAFF[pid]||[];let fail=0;
+  for(const n of set){if(n==null)continue;
+    const rows=list.filter(e=>e.c===n).map(e=>e.row);
+    try{if(!rows.length)await db.collection(SCOL).doc(pid+'_'+n).delete();
+      else await db.collection(SCOL).doc(pid+'_'+n).set({p:pid,n,count:rows.length,z:await gzEnc(rows),ts:Date.now()})}
+    catch(e){fail++}}
+  if(fail)say('Chưa lưu được '+fail+' nhóm dữ liệu nhân sự (có thể chưa có quyền ghi).');
+  return !fail;
+}
+function assignChunk(pid){
+  const list=STAFF[pid],cnt=new Map();list.forEach(e=>{if(e.c!=null)cnt.set(e.c,(cnt.get(e.c)||0)+1)});
+  let n=Math.max(-1,...cnt.keys());if(n<0)n=0;if((cnt.get(n)||0)>=CH)n++;return n}
+async function loadStaff(force){
+  const p=cur;if(!db||!p||!KEYS[p.id])return;if(STAFFLOAD[p.id]&&!force)return;
+  try{let q;try{q=await db.collection(SCOL).where('p','==',p.id).get()}catch(e){q=await db.collection(SCOL).get()}
+    const ch=q.docs.map(d=>d.data()).filter(x=>x.p===p.id).sort((x,y)=>x.n-y.n),list=[];
+    for(const c of ch){(await gzDec(c.z)).forEach(r=>list.push({id:sid(p.id,r[KEYS[p.id][0][0]]),p:p.id,row:r,c:c.n}))}
+    if(!ch.length){
+      let q2;try{q2=await db.collection('staff').where('p','==',p.id).get()}catch(e){q2=await db.collection('staff').get()}
+      q2.docs.map(d=>d.data()).filter(x=>x.p===p.id&&Array.isArray(x.row)).forEach((x,i)=>list.push({id:sid(p.id,x.row[KEYS[p.id][0][0]]),p:p.id,row:x.row,c:Math.floor(i/CH)}));
+      STAFF[p.id]=list;if(list.length)await persist(p.id,new Set(list.map(e=>e.c)))}
+    STAFF[p.id]=list;STAFFLOAD[p.id]=1;SVER++}
+  catch(e){say('Không tải được danh sách nhân sự: '+(e.code||e.message))}
+  if(cur===p){renderPrev();if(!$('t4').hidden)renderS()}
+}
+async function upsertStaff(pid,rows,src){
+  const K=KEYS[pid],list=STAFF[pid]||(STAFF[pid]=[]),touched=new Set(),mp=new Map(list.map(e=>[e.id,e])),items=[];let ok=0;
+  rows.forEach(r=>{const v=String(r[K[0][0]]??'').trim();if(!v)return;const id=sid(pid,v),e=mp.get(id);
+    if(e){const t=diffRow(pid,e.row,r);if(t)items.push({nv:v,name:stfName(pid,r),t:'Cập nhật: '+t});e.row=r;touched.add(e.c)}
+    else{const c=assignChunk(pid),n={id,p:pid,row:r,c};list.push(n);mp.set(id,n);touched.add(c);items.push({nv:v,name:stfName(pid,r),t:'Thêm mới'})}ok++});
+  SVER++;await persist(pid,touched);
+  await logStaff(pid,src&&/^TPB_|^KLB_/.test(src)?'Nhập file':'Nạp dữ liệu',items,items.length,src||'');return ok;
+}
+const LOGC='staffLog';
+const stfName=(pid,r)=>r[pid==='tpb'?2:4]||'';
+const stfNV=(pid,r)=>r[KEYS[pid][0][0]]||'';
+const diffRow=(pid,a,b)=>{const cols=PARTNERS.find(x=>x.id===pid).cols,o=[];cols.forEach((c,j)=>{const x=String(a[j]??''),y=String(b[j]??'');if(x!==y)o.push(c+': '+(x||'(trống)')+' → '+(y||'(trống)'))});return o.join('; ')};
+async function logStaff(pid,act,items,count,file){
+  if(!db||!canWrite||!(items.length||count))return;
+  try{await db.collection(LOGC).add({p:pid,ts:Date.now(),act,count:count||items.length,file:file||'',items:items.slice(0,300)})}catch(e){}
+  if(cur&&cur.id===pid&&!$('t4').hidden)loadSlog();
+}
+async function loadSlog(){
+  const t=$('slog');if(!t||!cur||!KEYS[cur.id])return;const p=cur;
+  if(!db){t.innerHTML='<tr><td class="note" style="padding:20px">Chưa kết nối được nơi lưu chung.</td></tr>';return}
+  try{const q=await db.collection(LOGC).orderBy('ts','desc').limit(100).get();
+    const rows=[];q.docs.map(d=>d.data()).filter(x=>x.p===p.id).forEach(x=>{
+      const when=new Date(x.ts).toLocaleString('vi-VN');
+      (x.items||[]).forEach(it=>rows.push([when,x.act,x.file||'',it.nv||'',it.name||'',it.t||'']));
+      if(x.count>(x.items||[]).length)rows.push([when,x.act,x.file||'','','','... và '+(x.count-(x.items||[]).length)+' dòng khác không liệt kê']);});
+    if(cur!==p)return;SLOG=rows;renderSlog()}
+  catch(e){t.innerHTML='<tr><td class="note" style="padding:20px">Không tải được lịch sử: '+esc(e.code||e.message)+'</td></tr>'}
+}
+let SLOG=[],SVER=0,DC=null;
+const brOne=sel=>{const f=brFind(sel);return f?'<option value="'+esc(f[0])+'" selected>'+esc(String(f[0]).trim()+' · '+String(f[2]).trim())+'</option>':'<option value="'+esc(sel||'')+'" selected>'+(sel?esc(sel)+' (không có trong danh mục)':'-- chọn chi nhánh --')+'</option>'};
+document.addEventListener('focusin',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.closest('#stab')&&!t.dataset.full){const v=t.value;t.innerHTML=brOpts(v);t.dataset.full='1'}});
+function renderSlog(){
+  const q=$('slogq').value.trim().toLowerCase(),H=['Thời gian','Hành động','File','Mã NV','Họ tên','Nội dung'];
+  const rows=SLOG.filter(r=>!q||r.join(' ').toLowerCase().includes(q)),shown=rows.slice(0,500);
+  $('slog').innerHTML='<tr>'+H.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+(shown.map(r=>'<tr>'+r.map((v,i)=>'<td data-label="'+H[i]+'" style="'+(i===5?'white-space:normal;min-width:260px':'')+'">'+esc(v)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6" class="note" style="padding:20px">Chưa có thay đổi nào được ghi lại.</td></tr>')+(rows.length>500?'<tr><td colspan="6" class="note">Hiện 500 dòng đầu trong '+rows.length+', hãy dùng ô tìm.</td></tr>':'');
+}
+$('slogq').oninput=renderSlog;$('slogr').onclick=loadSlog;
+function renderS(){
+  if(!cur||!KEYS[cur.id])return;
+  if(db&&!STAFFLOAD[cur.id]){$('stab').innerHTML='<tr><td class="note" style="padding:20px">Đang tải danh sách nhân sự...</td></tr>';$('scount').textContent='Đang tải...';return}
+  const list=STAFF[cur.id]||[],ck=cur.id+':'+SVER+':'+list.length;if(!DC||DC.k!==ck)DC={k:ck,d:dupAll(list,cur.id)};const d=DC.d,q=$('sq').value.trim().toLowerCase(),only=$('sdup').dataset.on==='1';
+  let idx=list.map((_,i)=>i).filter(i=>(!q||list[i].row.join(' ').toLowerCase().includes(q))&&(!only||d[i].length));
+  const total=idx.length;idx=idx.slice(0,200);
+  $('stab').innerHTML='<tr><th></th>'+cur.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'<th>Trùng lặp</th></tr>'+(idx.map(i=>
+    '<tr class="'+(d[i].length?'bad':'')+'"><td><button class="x" data-i="'+i+'" title="Xóa nhân sự" aria-label="Xóa nhân sự">×</button></td>'+
+    cur.cols.map((c,j)=>'<td data-label="'+esc(c)+'">'+(cur.id==='tpb'&&j===7?'<select class="inp" style="min-width:200px" data-i="'+i+'" data-c="7">'+brOne(list[i].row[7])+'</select>':cur.id==='tpb'&&j===9?'<input readonly tabindex="-1" title="Tự lấy theo chi nhánh" data-i="'+i+'" value="'+esc(list[i].row[9])+'">':'<input data-i="'+i+'" data-c="'+j+'" value="'+esc(list[i].row[j])+'">')+'</td>').join('')+
+    '<td data-label="Trùng lặp">'+(d[i].length?'<span class="pill no">'+esc(d[i].join('; '))+'</span>':'<span class="pill ok">OK</span>')+'</td></tr>').join('')||'<tr><td class="note" style="padding:20px">'+(db?(list.length?'Không có nhân sự phù hợp.':'Chưa có nhân sự. Danh sách tự cập nhật khi xuất file import, hoặc bấm Nạp từ lịch sử xuất.'):'Chưa kết nối được nơi lưu chung.')+'</td></tr>');
+  const nd=d.filter(m=>m.length).length,dirtyN=list.filter(x=>x.dirty).length;
+  $('scount').textContent=list.length+' nhân sự, '+nd+' dòng trùng lặp'+(total>200?' (hiện 200 dòng đầu, hãy dùng ô tìm)':'')+(dirtyN?' - có '+dirtyN+' thay đổi chưa lưu':'');
+  $('sdup').textContent=only?'Hiện tất cả':'Chỉ hiện dòng trùng';
+}
+let sqT;$('sq').oninput=()=>{clearTimeout(sqT);sqT=setTimeout(renderS,200)};
+$('sdup').onclick=()=>{$('sdup').dataset.on=$('sdup').dataset.on==='1'?'0':'1';renderS()};
+$('stab').oninput=e=>{const t=e.target;if(t.dataset.c===undefined)return;const x=STAFF[cur.id][+t.dataset.i];if(!x.orig)x.orig=x.row.slice();x.row[+t.dataset.c]=t.value;x.dirty=1;SVER++;if(cur.id==='tpb'&&t.dataset.c==='7'){const b=brFind(t.value);if(b)x.row[9]=String(b[2]).trim()}
+  $('scount').textContent=$('scount').textContent.replace(/ - có.*/,'')+' - có thay đổi chưa lưu'};
+$('stab').onchange=()=>setTimeout(renderS,0);
+$('stab').onclick=async e=>{const b=e.target.closest('button.x');if(!b)return;const list=STAFF[cur.id],x=list[+b.dataset.i];
+  if(!(await ask('Xóa nhân sự '+(x.row[KEYS[cur.id][0][0]]||'')+' '+(x.row[cur.id==='tpb'?2:4]||'')+' khỏi danh sách quản lý?')))return;
+  list.splice(+b.dataset.i,1);SVER++;const ok=await persist(cur.id,new Set([x.c]));
+  if(!ok){list.splice(+b.dataset.i,0,x);say('Không xóa được. Có thể bạn chưa có quyền ghi.');return}
+  logStaff(cur.id,'Xóa',[{nv:stfNV(cur.id,x.row),name:stfName(cur.id,x.row),t:'Đã xóa khỏi danh sách. Thông tin trước khi xóa: '+diffRow(cur.id,x.row.map(()=>''),x.row).replace(/: \(trống\) → /g,': ')}],1);
+  renderS();renderPrev();say('Đã xóa nhân sự khỏi danh sách.',4000)};
+$('sreload').onclick=async()=>{const l=STAFF[cur.id]||[];if(!l.some(x=>x.dirty)||await ask('Bỏ các thay đổi chưa lưu và tải lại?'))loadStaff(true)};
+$('ssave').onclick=async()=>{
+  if(!db){say('Chưa kết nối được nơi lưu chung.');return}
+  const pid=cur.id,list=STAFF[pid],pk=KEYS[pid][0][0],dirty=list.filter(x=>x.dirty);
+  if(!dirty.length){say('Không có thay đổi để lưu.',3000);return}
+  let ok=0,err='';const touched=new Set(),done=[],items=[];
+  for(const x of dirty){
+    const v=String(x.row[pk]??'').trim();if(!v){err='Có dòng bị bỏ trống Mã NV, chưa lưu dòng đó.';continue}
+    const nid=sid(pid,v);
+    if(nid!==x.id&&list.some(y=>y!==x&&y.id===nid)){err='Mã NV '+v+' đã tồn tại trong danh sách, chưa lưu dòng đó.';continue}
+    x.id=nid;touched.add(x.c);done.push(x)}
+  if(await persist(pid,touched)){done.forEach(x=>{const t=diffRow(pid,x.orig||x.row,x.row);if(t)items.push({nv:stfNV(pid,x.row),name:stfName(pid,x.row),t});x.orig=null;x.dirty=0;ok++});await logStaff(pid,'Sửa',items,items.length)}else err='Chưa có quyền ghi.';
+  renderS();renderPrev();say('Đã lưu '+ok+' thay đổi.'+(err?' '+err:''),8000);
+};
+$('sback').onclick=async()=>{
+  if(!db){say('Chưa kết nối được nơi lưu chung.');return}
+  const p=cur;
+  try{const q=await db.collection('exports').orderBy('ts','desc').limit(200).get();
+    const files=q.docs.map(d=>d.data()).filter(x=>(x.p||'tpb')===p.id&&x.rows);
+    const seen=new Set(),rows=[];
+    files.forEach(f=>f.rows.forEach(r=>{const v=String(r[KEYS[p.id][0][0]]??'').trim();if(v&&!seen.has(v)){seen.add(v);rows.push(r)}}));
+    if(!rows.length){say('Lịch sử xuất chưa có dữ liệu để nạp.',5000);return}
+    if(!(await ask('Nạp '+rows.length+' nhân sự (theo Mã NV, lấy bản mới nhất) từ '+files.length+' file trong lịch sử xuất vào danh sách quản lý?\nNhân sự đã có cùng Mã NV sẽ được ghi đè.')))return;
+    const n=await upsertStaff(p.id,rows,'Nạp từ lịch sử xuất');say('Đã nạp '+n+' nhân sự.',6000);if(cur===p)renderS()}
+  catch(e){say('Không nạp được: '+(e.code||e.message))}
+};
+/* ===== Danh mục chi nhánh dùng chung & Điều chỉnh thông tin ===== */
+const brFind=v=>{v=String(v??'').trim().toLowerCase();if(!v)return null;
+  const eq=c=>branches.find(b=>String(b[c]).trim().toLowerCase()===v);
+  return eq(0)||(/^\d{1,2}$/.test(v)?eq0pad(v):null)||eq(1)||eq(2)||null};
+const eq0pad=v=>{const p=v.padStart(3,'0');return branches.find(b=>String(b[0]).trim()===p)};
+const brOpts=sel=>{const f=brFind(sel);
+  return '<option value="">-- chọn chi nhánh --</option>'+branches.filter(b=>String(b[0]).trim()).map(b=>'<option value="'+esc(b[0])+'"'+(f&&f===b?' selected':'')+'>'+esc(String(b[0]).trim()+' · '+String(b[2]).trim())+'</option>').join('')+
+  (sel&&!f?'<option value="'+esc(sel)+'" selected>'+esc(sel)+' (không có trong danh mục)</option>':'')};
+/* ===== Lịch sử ===== */
+async function loadHist(){
+  const t=$('hist'),p=cur;
+  if(!db){t.innerHTML='<tr><td class="note" style="padding:20px">Chưa kết nối được nơi lưu chung nên chưa có lịch sử.</td></tr>';return}
+  try{
+    const q=await db.collection('exports').orderBy('ts','desc').limit(100).get();
+    const list=q.docs.map(d=>({...d.data(),_id:d.id})).filter(x=>(x.p||'tpb')===p.id);
+    t.innerHTML='<tr><th>Tên file</th><th>Thời gian</th><th>Số dòng</th><th></th></tr>'+(list.map((x,i)=>
+      '<tr><td class="name" data-label="Tên file">'+(x.locked?'🔒 ':'')+esc(x.name)+'</td><td data-label="Thời gian">'+new Date(x.ts).toLocaleString('vi-VN')+'</td><td data-label="Số dòng">'+x.count+'</td><td>'+(x.rows?'<button class="b alt" data-h="'+i+'">Tải lại</button> ':'')+'<button class="b alt" data-k="'+i+'">'+(x.locked?'Mở khóa':'Khóa')+'</button> <button class="b alt" data-d="'+i+'"'+(x.locked?' disabled':'')+'>Xóa</button></td></tr>').join('')||'<tr><td colspan="4" class="note" style="padding:20px">Chưa có file nào của '+esc(p.name)+' được xuất.</td></tr>');
+    t.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+    if(D.h!==undefined){const x=list[+D.h];await saveFile(x.name,await buildWB(p,x.rows),p,false)}
+    else if(D.k!==undefined)await lockItem(list[+D.k]);
+    else if(D.d!==undefined)await delItem(list[+D.d])};
+  }catch(e){t.innerHTML='<tr><td class="note" style="padding:20px">Không tải được lịch sử: '+esc(e.code||e.message)+'</td></tr>'}
+}
+async function lockItem(x){
+  if(!db){say('Chưa kết nối được nơi lưu chung.');return}
+  const locking=!x.locked;
+  if(!locking){if(!(await hcUnlockCheck(x.lockHash)))return}
+  else if(!(await ask('Khóa file '+x.name+'?\nMật khẩu mở khóa được gán tự động. File đã khóa không bị xóa nhầm.')))return;
+  try{await db.collection('exports').doc(x._id).update(locking?{locked:true,lockHash:hcPwHash,lockedAt:Date.now()}:{locked:false})}
+  catch(e){say('Không đổi được trạng thái khóa ('+(e.code||e.message)+'). Có thể bạn chưa có quyền ghi.');return}
+  say((locking?'Đã khóa ':'Đã mở khóa ')+x.name,4000);loadHist();
+}
+async function delItem(x){
+  if(!db)return;
+  if(x.locked){say('File đang khóa, hãy mở khóa trước khi xóa.',4000);return}
+  if(!(await ask('Xóa file '+x.name+' khỏi lịch sử?\nBản sao đã lưu trên Google Drive không bị xóa.')))return;
+  try{await db.collection('exports').doc(x._id).delete()}
+  catch(e){say('Không xóa được ('+(e.code||e.message)+'). Có thể bạn chưa có quyền ghi.');return}
+  say('Đã xóa '+x.name,4000);loadHist();
+}
+/* ===== Khởi động ===== */
+(async()=>{
+  try{dl=await claude.use('downloads')}catch(e){}
+  try{db=await claude.use('db')}catch(e){}
+  try{mcp=await claude.use('mcp');if(mcp)$('drvl').hidden=false}catch(e){}
+  try{const u=await claude.use('user');canWrite=u?(await u.can('data.write'))!==false:true}catch(e){canWrite=true}
+  if(db)try{const s=await db.doc('config/branches').get();branches=s.exists?(s.data().rows||[]):[]}catch(e){}
+  if(cur){renderPrev();refreshNext();renderB()}
+  if(!db)say('Chưa kết nối được nơi lưu chung. Trang vẫn dùng được nhưng danh mục chi nhánh sẽ trống và số thứ tự file chỉ nhớ trên máy này.');
+})();
+</script>
+<script>
+/* ===== bolttech × ĐMX — tài liệu iProtec+ ACS ===== */
+(()=>{
+const g=id=>document.getElementById(id);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('vi-VN');
+const M=['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
+const dev=[48600,38900,38900,38900,31900,31000,31000,38000,60300,60300,60300,60300];
+const hd=[1233,780,780,1559,1489,1210,1210,1280,4517,4517,3895,3895];
+const s=g('btsvg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const L=46,R=42,T=24,B=28,iw=W-L-R,ih=H-T-B,bw=iw/12,mx=5000,rmx=.08,sm=W<520;let o='';
+ for(const v of [0,2500,5000]){const y=T+ih-v/mx*ih;o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--hair)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="var(--mute)">'+fmt(v)+'</text>'}
+ for(const v of [0,.04,.08]){const y=T+ih-v/rmx*ih;o+='<text x="'+(W-R+6)+'" y="'+(y+4)+'" font-size="12" fill="#e07a1f">'+Math.round(v*100)+'%</text>'}
+ hd.forEach((v,i)=>{const h=v/mx*ih,x=L+i*bw+bw*.18,w=bw*.64;o+='<rect x="'+x+'" y="'+(T+ih-h)+'" width="'+w+'" height="'+h+'" rx="3" fill="var(--pc)" opacity="'+(i>=8?1:.45)+'"/>';if(!sm||i%2==0)o+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--mute)">'+M[i]+'</text>';if(!sm&&i>=8)o+='<text x="'+(x+w/2)+'" y="'+(T+ih-h-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">'+fmt(v)+'</text>'});
+ const pts=hd.map((v,i)=>[L+i*bw+bw/2,T+ih-(v/dev[i])/rmx*ih]);
+ o+='<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#e07a1f" stroke-width="2.5"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#e07a1f"/>').join('');
+ o+='<text x="'+L+'" y="13" font-size="12" fill="var(--mute)">Hợp đồng</text><text x="'+(W-4)+'" y="13" text-anchor="end" font-size="12" fill="#e07a1f">Đính kèm</text>';
+ s.innerHTML=o};
+const btRO=new ResizeObserver(draw);btRO.observe(s);
+const bands=[[1,'e',2420000,4465000],[2,'Base',2895000,5340000],[3,'Plus',3160000,5825000],[4,'Pro, Pro Max, Air',3785000,6975000],[5,'18 Pro, Pro Max',4380000,8103000],[6,'DUO',7583000,14029000]];
+g('btb1').innerHTML=bands.map(b=>'<tr><td data-label="Band">'+b[0]+'</td><td data-label="Mẫu">'+e(b[1])+'</td><td class="n" data-label="12 tháng">'+fmt(b[2])+'</td><td class="n" data-label="24 tháng">'+fmt(b[3])+'</td></tr>').join('');
+const sv=[['Đổi Thiết bị (Switch)','20% RRP','Tất cả'],['Thay màn hình trước','799.000','Tất cả'],['Thay kính lưng','799.000','Từ iPhone 12'],['Lớp phủ (Cover Layer)','549.000','Chỉ DUO'],['Màn hình trong (Inner Display)','2.649.000','Chỉ DUO'],['Hư hỏng do tai nạn khác','2.649.000','Tất cả'],['Dịch vụ Phần cứng & pin (Apple)','Miễn phí','Tất cả']];
+g('btb2').innerHTML=sv.map(r=>'<tr><td data-label="Loại dịch vụ">'+e(r[0])+'</td><td class="n" data-label="Phí">'+e(r[1])+'</td><td data-label="Áp dụng">'+e(r[2])+'</td></tr>').join('');
+const G=[
+['Các bên','iProtec+ ACS','iProtec+ with AppleCare Services','Tên sản phẩm: gói bảo vệ iPhone đồng thương hiệu bolttech và AppleCare, bán qua Điện Máy Xanh.'],
+['Các bên','ACS','AppleCare Services','Phần quyền lợi do Apple trực tiếp cung cấp (Điều 11).'],
+['Các bên','Nhà cung cấp Dịch vụ','Service Provider','bolttech Device Protection Vietnam JSC: nhận yêu cầu, thu phí dịch vụ, đổi máy, điều phối sửa chữa.'],
+['Các bên','Apple','Apple South Asia Pte. Ltd.','Pháp nhân Singapore, chịu trách nhiệm bảo hành phần cứng, pin, hỗ trợ và iCloud.'],
+['Các bên','Điện Máy Xanh / Kênh Bán hàng','Sales Channel','Chỉ phân phối, không cung cấp và không quyết định về Dịch vụ.'],
+['Các bên','Apple Flagship Store / Topzone','','Chuỗi cửa hàng Apple của TGDĐ/ĐMX. Chỉ iPhone mua tại đây (hoặc nhà bán được ủy quyền cùng chuẩn) mới được tham gia.'],
+['Các bên','Trung tâm Dịch vụ Ủy quyền','AASP – Apple Authorized Service Provider','Đơn vị sửa chữa được Apple ủy quyền.'],
+['Các bên','Đơn vị Chuyển phát','Courier','Thu máy của khách và giao máy đổi hoặc máy đã sửa.'],
+['Các bên','Trang web','Website','Cổng IProtec+.bolttech.vn do bolttech vận hành: thông tin, phí, gửi yêu cầu dịch vụ.'],
+['Quyền lợi','Đổi Thiết bị','Device Switch','Đổi nguyên máy, không cần chứng minh máy hỏng ("no questions asked"). Tối đa 2 lần / 12 tháng liên tục, phí 20% RRP.'],
+['Quyền lợi','Sửa chữa Thiết bị','Device Repair','Hai nhánh: sửa hư hỏng do tai nạn/chất lỏng (có phí) hoặc Dịch vụ Phần cứng của Apple (miễn phí). Không giới hạn số lần.'],
+['Quyền lợi','ADLD','Accidental Damage & Liquid Damage','Hư hỏng do tai nạn và do chất lỏng. Phần mang tính rủi ro bảo hiểm của gói.'],
+['Quyền lợi','Dịch vụ Phần cứng','Hardware Services','Bảo hành lỗi vật liệu, lỗi gia công do Apple thực hiện, miễn phí.'],
+['Quyền lợi','Quyền lợi pin','Battery coverage','Thay pin miễn phí khi dung lượng còn dưới 80%.'],
+['Quyền lợi','Sửa chữa Khác','Other Repair','Hư hỏng do tai nạn ngoài màn hình và kính lưng, có ảnh hưởng chức năng máy. Phí 2.649.000đ.'],
+['Quyền lợi','Máy Giống Hoàn Toàn','Like-for-Identical','Máy đổi cùng mẫu, màu, dung lượng; mới hoặc tân trang.'],
+['Quyền lợi','Máy Tương Đương','Like-for-Like','Cùng mẫu, cùng dung lượng nhưng khác màu.'],
+['Quyền lợi','Thiết bị Đổi','Switch Device','Máy khách nhận khi đổi: khác IMEI, không hộp, không phụ kiện. Sau khi giao trở thành Thiết bị Đăng ký mới.'],
+['Quyền lợi','Hỏng khi Giao','DOA – Dead on Arrival','Máy đổi không bật được nguồn. Báo trong 7 ngày để được đổi máy khác, bolttech chịu phí ship.'],
+['Quyền lợi','Bảo hành Sửa chữa của Apple','Apple Repair Warranty','Apple bảo hành 90 ngày cho phần đã sửa, tính từ ngày khách nhận máy.'],
+['Quyền lợi','Bảo hành Giới hạn của Apple','Apple Limited Warranty','Bảo hành tiêu chuẩn của nhà sản xuất, áp dụng cả cho máy đổi.'],
+['Quyền lợi','Sửa trực tiếp / Tận nơi','Carry-in / Door-to-door','Khách tự mang máy đến AASP, hoặc đơn vị chuyển phát nhận và trả máy tận nơi.'],
+['Quyền lợi','iCloud 50GB','','Cộng thêm 50GB vào dung lượng iCloud hiện có, từ Ngày Đăng ký.'],
+['Phí','Phí Chương trình','Programme Fee','Tiền khách trả khi mua gói, theo Band và kỳ hạn 12 hoặc 24 tháng.'],
+['Phí','Phí Dịch vụ','Service Fee','Tiền khách trả thêm mỗi lần dùng quyền lợi (tương tự mức khấu trừ), trả thẳng cho bolttech.'],
+['Phí','Phí Dịch vụ Đổi','Switch Service Fee','20% RRP mỗi lần đổi máy.'],
+['Phí','Phí Thay Màn hình','Screen Replacement Fee','799.000đ mỗi màn hình trước hoặc kính lưng.'],
+['Phí','RRP Thiết bị','Device RRP','Giá bán lẻ khuyến nghị gồm VAT tại Ngày Mua, do ĐMX xác định. Cơ sở tính phí đổi và mức phạt 80%.'],
+['Phí','Band / Mẫu','Model','Nhóm định giá: 1 dòng e, 2 Base, 3 Plus, 4 Pro/Pro Max/Air, 5 18 Pro, 6 DUO.'],
+['Điều kiện','Thiết bị Đăng ký','Registered Device','iPhone gắn với hợp đồng theo IMEI. Mỗi khách chỉ 1 máy.'],
+['Điều kiện','Thời gian kể từ khi Mua','Device Purchased Period','Số ngày tính từ ngày mua máy, dùng kiểm tra hạn đăng ký (30 hay 60 ngày còn vênh).'],
+['Điều kiện','Ngày Đăng ký','Enrolment Date','Ngày khách nhận SMS xác nhận. Quyền lợi AppleCare chạy từ ngày này.'],
+['Điều kiện','Ngày Chấp thuận','Acceptance Date','Ngày yêu cầu được gửi thành công và đã trả phí. Từ đây quyền sở hữu máy cũ chuyển sang bolttech.'],
+['Điều kiện','Yêu cầu Dịch vụ','Service Request','Yêu cầu đổi máy hoặc sửa máy gửi qua cổng, điện thoại hoặc AASP.'],
+['Điều kiện','Can thiệp','Modification (Hardware / Software)','Sửa ở nơi không được Apple ủy quyền, hoặc jailbreak/root. Bị loại trừ, có thể phạt tới 80% RRP.'],
+['Điều kiện','Sử dụng Thông thường','Normal Use','Dùng đúng mục đích, đúng hướng dẫn; loại trừ cố ý, lạm dụng, dùng cho mục đích thương mại.'],
+['Điều kiện','NRIC / Giấy tờ người nước ngoài','Foreigner ID','CCCD hoặc giấy tờ tùy thân của người nước ngoài.'],
+['Điều kiện','Giấy tờ Bị Cấm','Prohibited ID','Giấy tờ đã bị từ chối đăng ký hoặc chấm dứt dịch vụ.'],
+['Điều kiện','Thời hạn tối thiểu','Minimum Subscription Period','Hợp đồng tối thiểu 12 tháng, tối đa 24 tháng.'],
+['Điều kiện','Chuyển nhượng máy','','Không được chuyển quyền sở hữu máy trong thời hạn; vi phạm thì chấm dứt, không hoàn phí.'],
+['Business case','Tổng số thiết bị iPhone','','Lượng iPhone dự kiến bán ra qua Topzone + ĐMX: 538.400 máy/năm.'],
+['Business case','Tỷ lệ đính kèm','Attach rate','Số hợp đồng ÷ số iPhone bán ra. Trung bình 3,9%; tháng 9–12 khoảng 6,5–7,5%.'],
+['Business case','Phí trung bình/đơn','','2.835.000đ: giá bán lẻ trung bình khách trả (Phí Chương trình).'],
+['Business case','Tổng phí bán','','Số hợp đồng × phí trung bình, khoảng 74,7 tỷ/năm.'],
+['Business case','Giá TP trung bình/đơn','','1.600.000đ. Có thể là thuần phí hoặc giá bolttech thu về sau phần kênh giữ lại. Cần xác nhận.'],
+['Business case','Phí BH sau hoa hồng','','Số hợp đồng × 1.600.000 × 24%, khoảng 384.000đ/đơn và 10,1 tỷ/năm.']
+];
+const cats=['Tất cả','Các bên','Quyền lợi','Phí','Điều kiện','Business case'];let cat='Tất cả';
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const chips=g('btchips'),q=g('btq');
+chips.innerHTML=cats.map(c=>'<button class="bt-chip" type="button" data-c="'+e(c)+'" aria-pressed="'+(c===cat)+'">'+e(c)+'</button>').join('');
+const render=()=>{const k=norm(q.value.trim());const rows=G.filter(r=>(cat==='Tất cả'||r[0]===cat)&&(!k||norm(r.join(' ')).includes(k)));
+ g('btb3').innerHTML=rows.length?rows.map(r=>'<tr><td class="bt-term" data-label="Thuật ngữ"><b>'+e(r[1])+'</b>'+(r[2]?'<em>'+e(r[2])+'</em>':'')+'</td><td data-label="Giải thích" style="min-width:280px">'+e(r[3])+'</td><td data-label="Nhóm"><span class="bt-tag">'+e(r[0])+'</span></td></tr>').join(''):'<tr><td colspan="3" class="note" style="padding:20px">Không có thuật ngữ khớp. Thử từ khác hoặc chọn "Tất cả".</td></tr>';
+ g('btcnt').textContent=rows.length+' / '+G.length+' thuật ngữ'};
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.bt-chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.bt-chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cat));render()});
+q.addEventListener('input',render);render();
+const tab=t=>{document.querySelectorAll('#btnav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.bt===t));['bt1','bt2','bt4'].forEach(i=>g(i).hidden=i!==t);if(t==='bt1')requestAnimationFrame(draw)};
+g('btnav').addEventListener('click',ev=>{const b=ev.target.closest('[data-bt]');if(b)tab(b.dataset.bt)});
+window.btEnter=p=>{document.documentElement.style.setProperty('--pc',p.color);['home','app','hcapp','npapp','bvapp','hsapp'].forEach(i=>{const x=g(i);if(x)x.hidden=true});g('btapp').hidden=false;g('switch').hidden=false;const pp=g('ppill');pp.hidden=false;pp.innerHTML='<i></i>Tài liệu: '+e(p.name);g('sub').textContent='Tài liệu sản phẩm · '+p.name;tab('bt1');window.scrollTo(0,0)};
+})();
+</script>
+<script>
+/* ===== Home Credit — báo cáo claim hàng tháng (module trong Import Data) ===== */
+(()=>{
+const h$ = id => document.getElementById(id);
+const HC_HDR = {"Append2":{"merges":["K1:Q1","I1:J1","D1:H1","A1:B1"],"widths":{"A":25.29,"B":22.71,"C":33.29,"D":27.29,"E":17.57,"F":23.86,"G":27.43,"H":18.0,"I":21.14,"J":57.71,"K":15.57,"L":20.0,"M":15.43,"N":16.86,"O":17.14,"P":81.14,"T":8.71},"heights":{"1":18.0,"2":18.0,"3":18.0,"4":18.0},"cells":{"A1":{"v":"Thông tin báo cáo\n/ Information of reporting","fill":"FF548135","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"B1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"C1":{"v":"Thông tin của người gửi thông tin yêu cầu bảo hiểm (YCBH)\n/ Information of the person submitting claim information","fill":"FF3F3F3F","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"D1":{"v":"Thông tin của người được bảo hiểm (NĐBH)\n/ Information of the insured","fill":"FFC55A11","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"E1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"F1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"G1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"H1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"I1":{"v":"Thông tin của sản phẩm và quyền lợi được yêu cầu bảo hiểm\n/ Information of insurance & insured benefits submitted claim information","fill":"FF2F5496","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"J1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"K1":{"v":"Thông tin về đơn yêu cầu bảo hiểm (YCBH)\n/ Information of claim submission","fill":"FFC00000","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"L1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"M1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"N1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"O1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"P1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"Q1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"A2":{"v":"Ngày gửi report (Ngày đầu tiên gửi thông tin cho HC)\ndd-mm-yyyy","fill":"FFECECEC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"B2":{"v":"Ngày cập nhật cuối (Ngày cập nhật trạng thái gần nhất) \ndd-mm-yyyy","fill":"FFECECEC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"C2":{"v":"Quan hệ với NĐBH\n","fill":"FFFFFF00","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"D2":{"v":"Địa chỉ của NĐBH","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"E2":{"v":"Ngày tháng năm sinh","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"F2":{"v":"Số hồ sơ yêu cầu bảo hiểm (YCBH)","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"G2":{"v":"Số hợp đồng bảo hiểm","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"H2":{"v":"Ngày hiệu lực hợp đồng","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"I2":{"v":"Tên sản phẩm bảo hiểm được yêu cầu bảo hiểm","fill":"FFD9E2F3","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"J2":{"v":"Quyền lợi được yêu cầu bảo hiểm","fill":"FFD9E2F3","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"K2":{"v":"Ngày thông báo YCBH\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"L2":{"v":"Ngày cập nhật gần nhất hồ sơ YCBH\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"M2":{"v":"Ngày thông báo kết quả bồi thường \ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"N2":{"v":"Trạng thái ","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"O2":{"v":"Số tiền chi trả (trong trường hợp chấp nhận bồi thường) hoặc số tiền dự phòng chi trả (trong trường hợp chưa đủ hồ sơ)","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"P2":{"v":"Các chứng từ còn thiếu","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"Q2":{"v":"Lý do từ chối bồi thường","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"A3":{"v":"Reported date (First date to be reported to HC)\ndd-mm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"B3":{"v":"Updated date (Latest date to be reported to HC)\ndd-mm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"C3":{"v":"Relationship to the insured","fill":"FFFFFF00","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"D3":{"v":"Address of the insured","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"E3":{"v":"Date of birth of the insured","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"F3":{"v":"Claim submission number","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"G3":{"v":"Insurance contract","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"H3":{"v":"Effective date","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"I3":{"v":"Insurance name","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"J3":{"v":"Insured benefits","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"K3":{"v":"Date of submitting claim","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"L3":{"v":"Date of fulfilling claim document\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"M3":{"v":"Date of fulfilling claim document\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"N3":{"v":"Claim status\n(Chưa đủ hồ sơ - Pending\nĐã đủ hồ sơ - Fulfilled\nChấp nhận bồi thường - Approved\nTừ chối - Rejected\nHủy do công ty bảo hiểm - Cancelled\nDừng do khách hàng - Stopped)","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"O3":{"v":"Paid amount (in case of Approved) or Estimated paid amount (in case of Pending)","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"P3":{"v":"Unfulfilled claim documents","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"Q3":{"v":"Reason of claim rejection","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"A4":{"v":"dd-mmm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"B4":{"v":"dd-mmm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"C4":{"v":"Text","fill":"FFFFFF00","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"D4":{"v":"Text","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"E4":{"v":"dd-mmm-yyyy","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"F4":{"v":"Text or Number","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"G4":{"v":"Number","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"H4":{"v":"dd-mmm-yyyy","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"I4":{"v":"Text","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"J4":{"v":"Text","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"K4":{"v":"dd-mmm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"L4":{"v":"dd-mmm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"M4":{"v":"dd-mmm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"N4":{"v":"Text","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"O4":{"v":"Number","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"P4":{"v":"Text","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"Q4":{"v":"Text","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"A5":{"v":"FIRST_REPORTING_DATE","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"B5":{"v":"LAST_UPDATED_DATE","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"C5":{"v":"RELATIONSHIP_TO_THE_INSURED","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"D5":{"v":"ADDRES_OF_THE_INSURED","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"E5":{"v":"DATE_OF_BIRTH","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"F5":{"v":"CLAIM_NUMBER","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"G5":{"v":"CONTRACT_NUMBER","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"H5":{"v":"DATE_EFFECTIVE","fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"I5":{"v":"CLAIMED_PRODUCT","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"J5":{"v":"CLAIMED_BENEFITS","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"K5":{"v":"DATE_NOTIFY","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"L5":{"v":"DATE_FULFILL DOC","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"M5":{"v":"DATE_RESULT","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"N5":{"v":"CLAIM_STATUS","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"O5":{"v":"PAID_AMOUNT","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"P5":{"v":"UNFULFILLED_CLAIM_DOCS","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"Q5":{"v":"REASON_FOR_REJECTION","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false}}},"Append1":{"merges":["K1:Q1","I1:J1","D1:H1","A1:B1"],"widths":{"A":25.57,"B":23.0,"C":33.43,"D":27.86,"E":18.14,"F":24.29,"G":27.71,"H":18.29,"I":21.14,"J":58.57,"K":15.57,"L":20.29,"M":15.71,"N":16.86,"O":17.14,"P":81.14,"S":28.14,"T":8.71},"heights":{"1":18.0,"2":18.0,"3":18.0,"4":18.0},"cells":{"A1":{"v":"Thông tin báo cáo\n/ Information of reporting","fill":"FF548135","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"B1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"C1":{"v":"Thông tin của người gửi thông tin yêu cầu bảo hiểm (YCBH)\n/ Information of the person submitting claim information","fill":"FF3F3F3F","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"D1":{"v":"Thông tin của người được bảo hiểm (NĐBH)\n/ Information of the insured","fill":"FFC55A11","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"E1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"F1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"G1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"H1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"I1":{"v":"Thông tin của sản phẩm và quyền lợi được yêu cầu bảo hiểm\n/ Information of insurance & insured benefits submitted claim information","fill":"FF2F5496","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"J1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"K1":{"v":"Thông tin về đơn yêu cầu bảo hiểm (YCBH)\n/ Information of claim submission","fill":"FFC00000","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":true},"L1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"M1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"N1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"O1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"P1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"Q1":{"v":null,"fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"theme1"},"al":{"h":null,"v":null,"w":null},"bd":false},"R1":{"v":null,"fill":"FFC00000","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme0"},"al":{"h":"center","v":"center","w":true},"bd":false},"A2":{"v":"Ngày gửi report (Ngày đầu tiên gửi thông tin cho HC)\ndd-mm-yyyy","fill":"FFECECEC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"B2":{"v":"Ngày cập nhật cuối (Ngày cập nhật trạng thái gần nhất) \ndd-mm-yyyy","fill":"FFECECEC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"C2":{"v":"Quan hệ với NĐBH\n","fill":"FFFFFF00","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"D2":{"v":"Địa chỉ của NĐBH","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"E2":{"v":"Ngày tháng năm sinh","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"F2":{"v":"Số hồ sơ yêu cầu bảo hiểm (YCBH)","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"G2":{"v":"Số hợp đồng bảo hiểm","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"H2":{"v":"Ngày hiệu lực hợp đồng","fill":"FFF7CAAC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"I2":{"v":"Tên sản phẩm bảo hiểm được yêu cầu bảo hiểm","fill":"FFD9E2F3","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"J2":{"v":"Quyền lợi được yêu cầu bảo hiểm","fill":"FFD9E2F3","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"K2":{"v":"Ngày thông báo YCBH\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"L2":{"v":"Ngày cập nhật gần nhất hồ sơ YCBH\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"FFFF0000"},"al":{"h":"center","v":"center","w":true},"bd":true},"M2":{"v":"Ngày thông báo kết quả bồi thường \ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"N2":{"v":"Trạng thái ","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"O2":{"v":"Số tiền chi trả (trong trường hợp chấp nhận bồi thường) hoặc số tiền dự phòng chi trả (trong trường hợp chưa đủ hồ sơ)","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"P2":{"v":"Các chứng từ còn thiếu","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"Q2":{"v":"Lý do từ chối bồi thường","fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"R2":{"v":null,"fill":"FFFFCCCC","font":{"b":true,"i":false,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":false},"A3":{"v":"Reported date (First date to be reported to HC)\ndd-mm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"B3":{"v":"Updated date (Latest date to be reported to HC)\ndd-mm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"C3":{"v":"Relationship to the insured","fill":"FFFFFF00","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"D3":{"v":"Address of the insured","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"E3":{"v":"Date of birth of the insured","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"F3":{"v":"Claim submission number","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"G3":{"v":"Insurance contract","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"H3":{"v":"Effective date","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"I3":{"v":"Insurance name","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"J3":{"v":"Insured benefits","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"K3":{"v":"Date of submitting claim","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"L3":{"v":"Date of fulfilling claim document\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"M3":{"v":"Date of fulfilling claim document\ndd-mm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"N3":{"v":"Claim status\n(Chưa đủ hồ sơ - Pending\nĐã đủ hồ sơ - Fulfilled\nChấp nhận bồi thường - Approved\nTừ chối - Rejected\nHủy do công ty bảo hiểm - Cancelled\nDừng do khách hàng - Stopped)","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"O3":{"v":"Paid amount (in case of Approved) or Estimated paid amount (in case of Pending)","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"P3":{"v":"Unfulfilled claim documents","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"Q3":{"v":"Reason of claim rejection","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"R3":{"v":null,"fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":false},"A4":{"v":"dd-mmm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"B4":{"v":"dd-mmm-yyyy","fill":"FFECECEC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"C4":{"v":"Text","fill":"FFFFFF00","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"D4":{"v":"Text","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"E4":{"v":"dd-mmm-yyyy","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"F4":{"v":"Text or Number","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"G4":{"v":"Number","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"H4":{"v":"dd-mmm-yyyy","fill":"FFF7CAAC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"I4":{"v":"Text","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"J4":{"v":"Text","fill":"FFD9E2F3","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"K4":{"v":"dd-mmm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"L4":{"v":"dd-mmm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"M4":{"v":"dd-mmm-yyyy","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"N4":{"v":"Text","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"O4":{"v":"Number","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"P4":{"v":"Text","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"Q4":{"v":"Text","fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":true},"R4":{"v":null,"fill":"FFFFCCCC","font":{"b":false,"i":true,"sz":10.0,"n":"Times New Roman","c":"theme1"},"al":{"h":"center","v":"center","w":true},"bd":false},"A5":{"v":"FIRST_REPORTING_DATE","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"B5":{"v":"LAST_UPDATED_DATE","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"C5":{"v":"RELATIONSHIP_TO_THE_INSURED","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"D5":{"v":"ADDRES_OF_THE_INSURED","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"E5":{"v":"DATE_OF_BIRTH","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"F5":{"v":"CLAIM_NUMBER","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"G5":{"v":"CONTRACT_NUMBER","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"H5":{"v":"DATE_EFFECTIVE","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"I5":{"v":"CLAIMED_PRODUCT","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"J5":{"v":"CLAIMED_BENEFITS","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"K5":{"v":"DATE_NOTIFY","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"L5":{"v":"DATE_FULFILL DOC","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"M5":{"v":"DATE_RESULT","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"N5":{"v":"CLAIM_STATUS","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"O5":{"v":"PAID_AMOUNT","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"P5":{"v":"UNFULFILLED_CLAIM_DOCS","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"Q5":{"v":"REASON_FOR_REJECTION","fill":null,"font":{"b":false,"i":false,"sz":null,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":false},"bd":false},"R5":{"v":"PROCESS_OF_HANDING_CLAIM_CASE","fill":null,"font":{"b":false,"i":false,"sz":11.0,"n":"Calibri","c":"FFFFFFFF"},"al":{"h":"left","v":"center","w":true},"bd":false}}}};
+/* ===== CORE: không phụ thuộc DOM — dùng lại được trong website nội bộ ===== */
+const PRODUCT_ORDER = ['PPI','TWI','CI'];
+const normCode = s => String(s ?? '').trim().toUpperCase().replace(/[\s_]+/g,'_');
+const DATE_CODES = new Set(['FIRST_REPORTING_DATE','LAST_UPDATED_DATE','DATE_OF_BIRTH','DATE_EFFECTIVE','DATE_NOTIFY','DATE_FULFILL_DOC','DATE_RESULT']);
+const TEXT_CODES = new Set(['CONTRACT_NUMBER','CLAIM_NUMBER']);
+
+function cellPlain(v){
+  if (v == null) return null;
+  if (v instanceof Date) return v;
+  if (typeof v === 'object'){
+    if (v.richText) return v.richText.map(t=>t.text).join('');
+    if ('result' in v) return cellPlain(v.result);
+    if ('text' in v) return cellPlain(v.text);
+    if ('error' in v) return null;
+  }
+  return v;
+}
+function toDate(v){
+  v = cellPlain(v);
+  if (v == null || v === '') return null;
+  if (v instanceof Date) return isNaN(v) ? null : v;
+  if (typeof v === 'number'){ // serial Excel
+    return new Date(Math.round(v - 25569) * 86400000);
+  }
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
+  if (m){
+    let a=+m[1], b=+m[2], y=+m[3];
+    // Mẫu gốc dùng m/d/yyyy; nếu số đầu >12 thì chắc chắn là d/m
+    let d = a>12 ? a : b, mo = a>12 ? b : a;
+    if (mo>12){ [d,mo]=[mo,d]; }
+    return new Date(Date.UTC(y, mo-1, d));
+  }
+  return null;
+}
+function toNum(v){
+  v = cellPlain(v);
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return v;
+  const s = String(v).replace(/[^\d,.\-]/g,'');
+  if (!s) return null;
+  // 1.234.567 hoặc 1,234,567 → bỏ dấu nghìn
+  const t = /^\-?\d{1,3}([.,]\d{3})+$/.test(s) ? s.replace(/[.,]/g,'') : s.replace(',','.');
+  const n = Number(t); return isNaN(n) ? null : n;
+}
+function toText(v){
+  v = cellPlain(v);
+  if (v == null) return null;
+  if (v instanceof Date) return v.toISOString().slice(0,10);
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(v);
+  const s = String(v).replace(/\.0+$/,'').trim();   // "4505526091.0" → "4505526091"
+  return s === '' ? null : s;
+}
+function freeText(v){
+  v = cellPlain(v);
+  if (v == null) return null;
+  if (v instanceof Date) return v;
+  if (typeof v === 'number') return v;
+  const s = String(v); return s.trim()==='' ? null : s;
+}
+function normalizeValue(code, v){
+  if (DATE_CODES.has(code)) return toDate(v);
+  if (code === 'PAID_AMOUNT') return toNum(v);
+  if (TEXT_CODES.has(code)) return toText(v);
+  return freeText(v);
+}
+
+/** Đọc 1 file nguồn (CI/TWI/PPI) bằng SheetJS: tìm sheet có hàng mã chứa CLAIM_NUMBER */
+async function readSource(arrayBuffer, fileName){
+  const wb = XLSX.read(arrayBuffer, {type:'array', cellDates:false});
+  let ws=null, sheetName='', codeRow=5, codes={};
+  const cellAt = (sh,r,c)=>{ const x = sh[XLSX.utils.encode_cell({r:r-1,c:c-1})]; return x ? (x.v ?? null) : null; };
+  for (const name of wb.SheetNames){
+    const sh = wb.Sheets[name]; if (!sh['!ref']) continue;
+    const rg = XLSX.utils.decode_range(sh['!ref']);
+    for (const rn of [5,4,6,3]){
+      const m = {};
+      for (let c=1; c<=Math.min(rg.e.c+1,60); c++){ const k = normCode(cellAt(sh,rn,c)); if (k) m[c]=k; }
+      if (Object.values(m).includes('CLAIM_NUMBER')){ ws=sh; sheetName=name; codeRow=rn; codes=m; break; }
+    }
+    if (ws) break;
+  }
+  if (!ws) throw new Error('Không tìm thấy hàng mã cột (CLAIM_NUMBER) trong file "'+fileName+'".');
+  const rg = XLSX.utils.decode_range(ws['!ref']);
+  const label = {};
+  Object.keys(codes).forEach(c=>{ label[codes[c]] = String(cellAt(ws,2,+c) ?? '').replace(/\s+/g,' ').trim(); });
+  const rows = [];
+  for (let r = codeRow+1; r <= rg.e.r+1; r++){
+    const rec = {}; let has = false;
+    for (const c of Object.keys(codes)){
+      const val = normalizeValue(codes[c], cellAt(ws,r,+c));
+      if (val != null && val !== '') has = true;
+      rec[codes[c]] = val;
+    }
+    if (has && (rec.CLAIM_NUMBER || rec.CONTRACT_NUMBER)){ rec.__src=fileName; rec.__row=r; rows.push(rec); }
+  }
+  return { sheet: sheetName, codeRow, codes: Object.values(codes), label, rows };
+}
+
+/** Gộp nhiều nguồn → danh sách bản ghi duy nhất, sắp theo PPI, TWI, CI */
+function aggregate(sources){
+  const warnings = [], stats = {};
+  const map = new Map(), seenKeys = new Set();
+  let dupes = 0, uid = 0;
+  for (const s of sources){
+    for (const rec of s.data.rows){
+      const key = (rec.CLAIM_NUMBER||'') + '||' + (rec.CLAIMED_BENEFITS||'');
+      if (seenKeys.has(key)){
+        dupes++;
+        warnings.push({lv:'info', msg:`Dòng trùng (${rec.CLAIM_NUMBER} + quyền lợi) được giữ nguyên, không gộp.`});
+      }
+      seenKeys.add(key);
+      map.set(uid++, rec);
+    }
+    // cảnh báo sản phẩm sai file
+    const prods = new Set(s.data.rows.map(r=>r.CLAIMED_PRODUCT).filter(Boolean));
+    if (prods.size && s.slot && !prods.has(s.slot))
+      warnings.push({lv:'warn', msg:`File ${s.slot} chứa sản phẩm: ${[...prods].join(', ')} — kiểm tra lại có chọn nhầm file không.`});
+    if (prods.size > 1)
+      warnings.push({lv:'info', msg:`File ${s.slot||s.name} chứa nhiều sản phẩm: ${[...prods].join(', ')}.`});
+    if (s.slot === 'TWI' && s.data.label.DATE_FULFILL_DOC && /tai nạn|tổn thất/i.test(s.data.label.DATE_FULFILL_DOC))
+      warnings.push({lv:'info', msg:'TWI: cột mã DATE_FULFILL DOC đang có nhãn "'+s.data.label.DATE_FULFILL_DOC+'" — hệ thống vẫn lấy theo MÃ cột nên khớp "Ngày cập nhật gần nhất hồ sơ YCBH".'});
+  }
+  let rows = [...map.values()];
+  // Quy tắc báo cáo: mọi quyền lợi liên quan ung thư ghi nhận là "Bệnh Hiểm Nghèo"
+  let renamed = 0;
+  for (const r of rows){
+    const b = r.CLAIMED_BENEFITS;
+    if (typeof b === 'string' && /ung\s*thư/i.test(b) && !/tầm\s*soát/i.test(b)){ r.CLAIMED_BENEFITS = 'Bệnh Hiểm Nghèo'; renamed++; }
+  }
+  const rank = p => { const i = PRODUCT_ORDER.indexOf(p); return i<0 ? 99 : i; };
+  rows.forEach((r,i)=>r.__i=i);
+  rows.sort((a,b)=> rank(a.CLAIMED_PRODUCT)-rank(b.CLAIMED_PRODUCT) || a.__i-b.__i);
+  for (const r of rows) stats[r.CLAIMED_PRODUCT||'(trống)'] = (stats[r.CLAIMED_PRODUCT||'(trống)']||0)+1;
+  const dedupWarn = warnings.filter(w=>w.msg.startsWith('Trùng khóa'));
+  const other = warnings.filter(w=>!w.msg.startsWith('Trùng khóa'));
+  if (renamed) other.push({lv:'info', msg:renamed+' dòng quyền lợi liên quan ung thư đã được ghi nhận là "Bệnh Hiểm Nghèo" (riêng "Chi phí tầm soát ung thư cho người thân" giữ nguyên).'});
+  if (dupes) other.push({lv:'info', msg:`${dupes} dòng trùng khóa (CLAIM_NUMBER + CLAIMED_BENEFITS), vẫn giữ đủ trong báo cáo, không gộp.`});
+  // thiếu cột cần cho mẫu
+  return { rows, stats, dupes, warnings: other };
+}
+
+/** Dựng file xlsx theo mẫu: header (5 hàng) tái tạo từ HDR (trích từ file mẫu), dữ liệu điền theo MÃ cột hàng 5 */
+const colLetter = n => { let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26);} return s; };
+const colIndex = L => L.split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0);
+function argb(c, dflt){ if(!c) return dflt; if(c==='theme0') return 'FFFFFFFF'; if(c==='theme1') return 'FF000000'; return c.length===8?c:dflt; }
+
+async function buildWorkbook(rows, HDR, sheetOrder){
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'RP_HOME_MONTHLY'; wb.created = new Date();
+  const thin = {style:'thin', color:{argb:'FF000000'}};
+  for (const name of (sheetOrder || Object.keys(HDR))){
+    const H = HDR[name], ws = wb.addWorksheet(name);
+    for (const [addr, d] of Object.entries(H.cells)){
+      const cell = ws.getCell(addr);
+      cell.value = d.v;
+      if (d.fill) cell.fill = {type:'pattern', pattern:'solid', fgColor:{argb:argb(d.fill)}};
+      cell.font = { name:d.font.n||'Calibri', size:d.font.sz||11, bold:!!d.font.b, italic:!!d.font.i, color:{argb:argb(d.font.c,'FF000000')} };
+      cell.alignment = { horizontal:d.al.h||undefined, vertical:d.al.v||undefined, wrapText:!!d.al.w };
+      if (d.bd) cell.border = {top:thin,left:thin,bottom:thin,right:thin};
+    }
+    H.merges.forEach(m=>ws.mergeCells(m));
+    for (const [L,w] of Object.entries(H.widths)) ws.getColumn(colIndex(L)).width = w;
+    for (const [r,h] of Object.entries(H.heights)) ws.getRow(+r).height = h;
+    const colOf = {};
+    for (const [addr,d] of Object.entries(H.cells)){
+      if (!/^[A-Z]+5$/.test(addr)) continue;
+      const k = normCode(d.v); if (k && k!=='COLUMN3') colOf[k] = colIndex(addr.replace('5',''));
+    }
+    const wrapCodes = ['CLAIMED_BENEFITS','UNFULFILLED_CLAIM_DOCS','REASON_FOR_REJECTION','PROCESS_OF_HANDING_CLAIM_CASE','ADDRES_OF_THE_INSURED'];
+    rows.forEach((rec,i)=>{
+      const row = ws.getRow(6+i);
+      for (const [code,col] of Object.entries(colOf)){
+        const cell = row.getCell(col);
+        const v = rec[code]; cell.value = (v===undefined? null : v);
+        cell.font = {name:'Calibri', size:11};
+        cell.alignment = {vertical:'top', wrapText:false};
+        if (DATE_CODES.has(code)) cell.numFmt = 'dd-mmm-yyyy';
+        else if (code==='PAID_AMOUNT') cell.numFmt = '#,##0';
+        else if (TEXT_CODES.has(code)) cell.numFmt = '@';
+      }
+    });
+    ws.views = [{state:'frozen', ySplit:5}];
+    ws.autoFilter = {from:{row:5,column:1}, to:{row:5,column:Math.max(...Object.values(colOf))}};
+  }
+  return wb;
+}
+
+const SLOTS = ['CI','TWI','PPI'];
+const st = { files:{}, result:null, local:[] };
+const fmtN = n => new Intl.NumberFormat('vi-VN').format(n);
+const fmtDate = d => d instanceof Date && !isNaN(d) ? pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear() : (d ?? '');
+const fmtTime = t => new Date(t).toLocaleString('vi-VN',{hour12:false});
+const COLL = 'hc_versions';
+
+/* --- nén / giải nén dữ liệu phiên bản để lưu chung (db) --- */
+const b64 = u8 => { let s=''; for(let i=0;i<u8.length;i+=32768) s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+async function pipe(u8, Stream, fmt){ const s=new Stream(fmt); const w=s.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(s.readable).arrayBuffer()); }
+function packRows(rows){
+  const clean = rows.map(r=>{ const o={}; for(const k in r){ if(k.startsWith('__')) continue; o[k]=r[k]; } return o; });
+  return JSON.stringify(clean, function(k,v){ const raw=this[k]; return raw instanceof Date ? {$d:raw.toISOString().slice(0,10)} : v; });
+}
+function unpackRows(json){ return JSON.parse(json,(k,v)=> v && typeof v==='object' && v.$d ? new Date(v.$d+'T00:00:00Z') : v); }
+async function encodeRows(rows){
+  const json = packRows(rows);
+  if (typeof CompressionStream==='undefined') return json.length<230000 ? {enc:'json', data:json} : null;
+  const out = b64(await pipe(new TextEncoder().encode(json), CompressionStream, 'gzip'));
+  return out.length<900000 ? {enc:'gz', data:out} : null;
+}
+async function decodeRows(v){
+  if (v.rows) return unpackRows(v.rows);
+  if (!v.data) return null;
+  if (v.enc==='json') return unpackRows(v.data);
+  return unpackRows(new TextDecoder().decode(await pipe(unb64(v.data), DecompressionStream, 'gzip')));
+}
+
+/* --- ô tải file --- */
+function buildSlots(){
+  const host = h$('hcSlots'); host.innerHTML='';
+  SLOTS.forEach(slot=>{
+    const el = document.createElement('label'); el.className='hc-slot'; el.dataset.slot=slot;
+    el.innerHTML = '<input type="file" accept=".xlsx,.xlsm" hidden><span class="hc-tag"></span><span class="hc-main"><strong class="hc-t"></strong><span class="note hc-s" style="margin:0"></span></span><button type="button" class="x" hidden aria-label="Bỏ file">×</button>';
+    el.querySelector('.hc-tag').textContent = slot;
+    const inp = el.querySelector('input');
+    inp.addEventListener('change',()=>{ if(inp.files[0]) setFile(slot, inp.files[0]); inp.value=''; });
+    ['dragover','dragenter'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault(); el.classList.add('drag');}));
+    ['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault(); el.classList.remove('drag');}));
+    el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) setFile(slot,f); });
+    el.querySelector('.x').addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); delete st.files[slot]; renderSlot(slot); updateGo(); });
+    host.appendChild(el); renderSlot(slot);
+  });
+}
+async function setFile(slot, file){
+  const el = document.querySelector('.hc-slot[data-slot="'+slot+'"]'); el.classList.add('busy');
+  try{ const data = await readSource(await file.arrayBuffer(), file.name); st.files[slot] = {name:file.name, data}; }
+  catch(err){ st.files[slot] = {name:file.name, error: err.message||String(err)}; }
+  el.classList.remove('busy'); renderSlot(slot); updateGo();
+}
+function renderSlot(slot){
+  const el = document.querySelector('.hc-slot[data-slot="'+slot+'"]'), f = st.files[slot];
+  el.classList.toggle('ok',!!f&&!f.error); el.classList.toggle('err',!!f&&!!f.error);
+  el.querySelector('.x').hidden = !f;
+  const t = el.querySelector('.hc-t'), s = el.querySelector('.hc-s');
+  if(!f){ t.textContent='Chọn file '+slot; s.textContent='Kéo thả hoặc bấm để chọn file .xlsx'; return; }
+  t.textContent = f.name;
+  if (f.error) s.textContent = f.error;
+  else { const prods=[...new Set(f.data.rows.map(r=>r.CLAIMED_PRODUCT).filter(Boolean))].join(', ')||'—'; s.textContent = fmtN(f.data.rows.length)+' dòng · sản phẩm '+prods+' · sheet “'+f.data.sheet+'”'; }
+}
+function updateGo(){
+  const ok = SLOTS.filter(s=>st.files[s]&&!st.files[s].error), miss = SLOTS.filter(s=>!st.files[s]||st.files[s].error);
+  h$('hcGo').disabled = ok.length===0;
+  const tot = ok.reduce((a,s)=>a+st.files[s].data.rows.length,0);
+  h$('hcTotal').textContent = ok.length ? 'Số case: '+ok.map(s=>s+' '+fmtN(st.files[s].data.rows.length)).join(' + ')+' = Total '+fmtN(tot) : '';
+  h$('hcHint').textContent = !ok.length ? 'Chọn ít nhất 1 file để bắt đầu.' : (miss.length ? 'Đã có '+ok.length+'/3 file, thiếu '+miss.join(', ')+'.' : 'Đủ 3 file, sẵn sàng tổng hợp.');
+}
+
+/* --- tổng hợp --- */
+async function nextVer(){
+  let v = Math.max(0, ...st.local.map(x=>x.ver||0));
+  if (db){ try{ const q = await db.collection(COLL).orderBy('ts','desc').limit(1).get(); if(q.docs.length) v = Math.max(v, q.docs[0].data().ver||0); }catch(e){} }
+  return v+1;
+}
+async function run(){
+  const btn = h$('hcGo'); btn.disabled = true; const label = btn.textContent; btn.textContent='Đang tổng hợp…';
+  try{
+    const sources = SLOTS.filter(s=>st.files[s]&&!st.files[s].error).map(s=>({slot:s,name:st.files[s].name,data:st.files[s].data}));
+    const agg = aggregate(sources);
+    const miss = SLOTS.filter(s=>!st.files[s]||st.files[s].error);
+    if (miss.length) agg.warnings.unshift({lv:'warn', msg:'Chưa có file '+miss.join(', ')+', báo cáo sẽ thiếu sản phẩm này.'});
+    const wb = await buildWorkbook(agg.rows, HC_HDR, ['Append2','Append1']);
+    const buf = new Uint8Array(await wb.xlsx.writeBuffer());
+    const n = await nextSeq(), name = cur.code+'_'+dayKey()+'_'+pad(n)+'.xlsx', ver = await nextVer();
+    const period = h$('hcPeriod').value.trim();
+    const meta = { name, ver, period, ts:Date.now(), total:agg.rows.length, stats:agg.stats, dupes:agg.dupes, sources:sources.map(s=>({slot:s.slot,name:s.name,rows:s.data.rows.length})) };
+    let note = '';
+    st.local.unshift({...meta, rowsMem:agg.rows});
+    if (db && canWrite){
+      try{
+        const enc = await encodeRows(agg.rows);
+        if (enc) await db.collection(COLL).add({...meta, ...enc});
+        else note = 'Phiên bản quá lớn để lưu chung nên chỉ lưu thông tin, không tải lại được từ lịch sử.';
+        if (!enc) await db.collection(COLL).add(meta);
+      }catch(e){ note = 'Chưa lưu được phiên bản vào nơi lưu chung ('+(e.code||e.message)+'). Phiên bản chỉ còn trong phiên này.'; }
+    } else note = 'Chưa kết nối nơi lưu chung hoặc bạn chưa có quyền ghi, nên phiên bản chỉ còn trong phiên này.';
+    await saveSeq(cur, n);
+    st.result = {agg, meta, buf, note};
+    renderResult();
+    if (h$('hcAuto').checked) await saveFile(name, buf, cur, false);
+    if (h$('hcDrv').checked) await driveSave(cur, name, buf);
+    if (driveNote) say(driveNote, 9000);
+    refreshNext(); renderVersions();
+  }catch(err){
+    const r = h$('hcResult'); r.hidden=false; r.innerHTML=''; const p=document.createElement('p'); p.className='hc-w warn'; p.textContent='Lỗi: '+(err.message||err); r.appendChild(p);
+  }
+  btn.textContent = label; updateGo();
+}
+
+const PREV = [['CLAIM_NUMBER','Số hồ sơ'],['CLAIMED_PRODUCT','Sản phẩm'],['CLAIMED_BENEFITS','Quyền lợi'],['DATE_NOTIFY','Ngày thông báo'],['DATE_RESULT','Ngày kết quả'],['CLAIM_STATUS','Trạng thái'],['PAID_AMOUNT','Số tiền']];
+function renderResult(){
+  const {agg, meta, buf, note} = st.result, host = h$('hcResult'); host.hidden=false; host.innerHTML='';
+  const head = document.createElement('div'); head.className='bar'; head.style.marginTop='0';
+  const hd = document.createElement('div'); const h2=document.createElement('strong'); h2.textContent = fmtN(meta.total)+' dòng · phiên bản v'+meta.ver;
+  const sub=document.createElement('p'); sub.className='note'; sub.style.margin='2px 0 0'; sub.textContent = meta.name+(meta.period?' · kỳ '+meta.period:''); hd.append(h2,sub);
+  const sp=document.createElement('span'); sp.className='sp';
+  const dlb=document.createElement('button'); dlb.className='b alt'; dlb.type='button'; dlb.textContent='Tải lại file'; dlb.onclick=()=>saveFile(meta.name, buf, cur, false);
+  head.append(hd,sp,dlb); host.appendChild(head);
+  const chips=document.createElement('div'); chips.className='bar';
+  PRODUCT_ORDER.concat(Object.keys(agg.stats).filter(k=>!PRODUCT_ORDER.includes(k))).forEach(p=>{ const c=document.createElement('span'); c.className='chip'; c.textContent=p+': '+fmtN(agg.stats[p]||0); chips.appendChild(c); });
+  { const c=document.createElement('span'); c.className='chip'; c.style.fontWeight='700'; c.textContent='Total: '+fmtN(meta.total); chips.appendChild(c); }
+  host.appendChild(chips);
+  const warns = agg.warnings.slice(); if (note) warns.push({lv:'warn',msg:note});
+  const seen=new Set();
+  warns.forEach(w=>{ if(seen.has(w.msg)) return; seen.add(w.msg); const p=document.createElement('p'); p.className='hc-w '+w.lv; p.textContent=w.msg; host.appendChild(p); });
+  const wrap=document.createElement('div'); wrap.className='tw'; wrap.style.marginTop='12px'; wrap.style.boxShadow='none'; wrap.style.border='1px solid var(--hair)';
+  const t=document.createElement('table');
+  t.innerHTML='<tr>'+PREV.map(([,l])=>'<th>'+esc(l)+'</th>').join('')+'</tr>';
+  agg.rows.slice(0,12).forEach(r=>{ const tr=document.createElement('tr'); PREV.forEach(([c,l])=>{ const td=document.createElement('td'); td.dataset.label=l; const v=r[c]; td.textContent = c==='PAID_AMOUNT' ? (v==null?'':fmtN(v)) : (v instanceof Date ? fmtDate(v) : (v ?? '')); tr.appendChild(td); }); t.appendChild(tr); });
+  wrap.appendChild(t); host.appendChild(wrap);
+  const nt=document.createElement('p'); nt.className='note'; nt.style.marginTop='10px'; nt.textContent='Xem trước 12/'+fmtN(meta.total)+' dòng. File xuất có 2 sheet Append2 và Append1 (Append1 thêm cột Tiến trình xử lý).'; host.appendChild(nt);
+}
+
+/* --- lịch sử phiên bản --- */
+async function renderVersions(){
+  const t = h$('hcHist'); let list = [];
+  if (db){ try{ const q = await db.collection(COLL).orderBy('ts','desc').limit(100).get(); list = q.docs.map(d=>({...d.data(), _id:d.id})); }catch(e){ t.innerHTML='<tr><td class="note" style="padding:20px">Không tải được lịch sử: '+esc(e.code||e.message)+'</td></tr>'; return; } }
+  st.local.forEach(l=>{ if(!list.some(x=>x.name===l.name && x.ts===l.ts)) list.push(l); });
+  list.sort((a,b)=>b.ts-a.ts);
+  t.innerHTML = '<tr><th>Tên file</th><th>Phiên bản</th><th>Thời gian</th><th>Kỳ</th><th>Số dòng</th><th>Nguồn</th><th></th></tr>';
+  if (!list.length){ t.innerHTML += '<tr><td colspan="7" class="note" style="padding:20px">Chưa có phiên bản nào. Mỗi lần tổng hợp sẽ tự lưu một phiên bản.</td></tr>'; return; }
+  list.forEach(v=>{
+    const tr = document.createElement('tr');
+    const cells = [[(v.locked?'🔒 ':'')+v.name,'Tên file','name'],['v'+v.ver,'Phiên bản'],[fmtTime(v.ts),'Thời gian'],[v.period||'','Kỳ'],[fmtN(v.total)+' ('+Object.entries(v.stats||{}).map(([k,n])=>k+' '+n).join(', ')+')','Số dòng'],[(v.sources||[]).map(x=>x.slot+' '+x.rows).join(', '),'Nguồn']];
+    cells.forEach(([txt,l,cls])=>{ const td=document.createElement('td'); td.dataset.label=l; if(cls) td.className=cls; td.textContent=txt; tr.appendChild(td); });
+    const td=document.createElement('td');
+    if (v.rowsMem || v.data || v.rows){
+      const b=document.createElement('button'); b.className='b alt'; b.type='button'; b.textContent='Tải lại';
+      b.onclick=async()=>{ try{ const rows = v.rowsMem || await decodeRows(v); const wb = await buildWorkbook(rows, HC_HDR, ['Append2','Append1']); await saveFile(v.name, new Uint8Array(await wb.xlsx.writeBuffer()), cur, false); }catch(e){ say('Không tải lại được phiên bản này: '+(e.message||e)); } };
+      td.appendChild(b);
+    }
+    const del=document.createElement('button'); del.className='b alt'; del.type='button'; del.textContent='Xóa'; del.style.marginLeft='6px'; del.onclick=()=>delVersion(v); if (v.locked){ del.disabled=true; del.title='Phiên bản đang khóa, mở khóa trước khi xóa'; }
+    const lk=document.createElement('button'); lk.className='b alt'; lk.type='button'; lk.textContent=v.locked?'Mở khóa':'Khóa'; lk.style.marginLeft='6px'; lk.onclick=()=>toggleLock(v);
+    td.appendChild(lk); td.appendChild(del);
+    tr.appendChild(td); t.appendChild(tr);
+  });
+}
+const HC_PW_HASH = 'c2fcf81d081ff97dc6770b608e44bc8da6f8b40736a0d614c50a3ba2ef009e88';
+const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function askPassword(){
+  return new Promise(res=>{
+    const d=h$('hcPw'), i=h$('hcPwIn'), e=h$('hcPwErr'); i.value=''; e.textContent='';
+    const done=v=>{ d.close(); res(v); };
+    h$('hcPwNo').onclick=()=>done(null);
+    h$('hcPwYes').onclick=async()=>{ const v=i.value; if(!v){ e.textContent='Nhập mật khẩu.'; return; } done(v); };
+    i.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); h$('hcPwYes').click(); } };
+    d.oncancel=()=>res(null); d.showModal(); i.focus();
+  });
+}
+window.hcPwHash = HC_PW_HASH;
+window.hcUnlockCheck = async hash => { for(;;){ const pw = await askPassword(); if (pw===null) return false; if (await sha256(pw) === (hash||HC_PW_HASH)) return true; say('Sai mật khẩu.', 3000); } };
+async function toggleLock(v){
+  const locking = !v.locked;
+  if (!locking){
+    for(;;){
+      const pw = await askPassword(); if (pw===null) return;
+      if (await sha256(pw) === (v.lockHash||HC_PW_HASH)) break;
+      say('Sai mật khẩu.', 3000);
+    }
+  } else if (!(await ask('Khóa phiên bản v'+v.ver+' ('+v.name+')?\nMật khẩu mở khóa được gán tự động. Phiên bản khóa không bị xóa nhầm.'))) return;
+  const patch = locking ? {locked:true, lockHash:HC_PW_HASH, lockedAt:Date.now()} : {locked:false};
+  try{ if (db && v._id) await db.collection(COLL).doc(v._id).update(patch); }
+  catch(e){ say('Không đổi được trạng thái khóa ('+(e.code||e.message)+'). Có thể bạn chưa có quyền ghi.'); return; }
+  st.local.forEach(x=>{ if (x.ts===v.ts && x.name===v.name) Object.assign(x, patch); });
+  say(locking ? 'Đã khóa phiên bản v'+v.ver+'.' : 'Đã mở khóa phiên bản v'+v.ver+'.', 4000); renderVersions();
+}
+async function delVersion(v){
+  if (v.locked){ say('Phiên bản đang khóa, hãy mở khóa trước khi xóa.', 4000); return; }
+  if (!(await ask('Xóa phiên bản v'+v.ver+' ('+v.name+') khỏi lịch sử?\nBản sao đã lưu trên Google Drive không bị xóa.'))) return;
+  try{ if (db && v._id) await db.collection(COLL).doc(v._id).delete(); }
+  catch(e){ say('Không xóa được phiên bản này ('+(e.code||e.message)+'). Có thể bạn chưa có quyền ghi.'); return; }
+  st.local = st.local.filter(x=>!(x.ts===v.ts && x.name===v.name));
+  say('Đã xóa phiên bản v'+v.ver+'.', 4000); renderVersions();
+}
+async function delAllVersions(){
+  if (!(await ask('Xóa TOÀN BỘ lịch sử phiên bản Home Credit?\nKhông thể khôi phục. Bản sao trên Google Drive không bị xóa.'))) return;
+  try{
+    if (db){ const q = await db.collection(COLL).get(); for (const d of q.docs){ if (!d.data().locked) await db.collection(COLL).doc(d.id).delete(); } }
+  }catch(e){ say('Không xóa hết được ('+(e.code||e.message)+'). Có thể bạn chưa có quyền ghi.'); renderVersions(); return; }
+  st.local = st.local.filter(x=>x.locked); say('Đã xóa lịch sử phiên bản (các phiên bản đang khóa được giữ lại).', 5000); renderVersions();
+}
+
+function hcTab(t){ document.querySelectorAll('#hcapp [data-ht]').forEach(b=>b.setAttribute('aria-selected', b.dataset.ht===t)); h$('hc1').hidden = t!=='hc1'; h$('hc2').hidden = t!=='hc2'; if(t==='hc2') renderVersions(); }
+
+window.hcEnter = function(){
+  document.documentElement.style.setProperty('--pc', cur.color);
+  h$('home').hidden=true; h$('app').hidden=true; ['btapp','bvapp','npapp','hsapp'].forEach(i=>{const x=h$(i);if(x)x.hidden=true}); h$('hcapp').hidden=false; h$('switch').hidden=false;
+  h$('ppill').hidden=false; h$('ppill').innerHTML='<i></i>Đối tác: '+esc(cur.name);
+  h$('sub').textContent='Import Data · Đang làm việc với '+cur.name;
+  h$('hcDrvn').textContent = cur.folderName; h$('hcDrvl').hidden = !mcp;
+  hcTab('hc1'); refreshNext();
+};
+const hcInit = ()=>{
+  if (h$('hcSlots').dataset.ready) return; h$('hcSlots').dataset.ready='1';
+  buildSlots(); updateGo();
+  const d=new Date(); h$('hcPeriod').value = d.getFullYear()+'-'+pad(d.getMonth()+1);
+  h$('hcGo').addEventListener('click', run);
+  h$('hcDelAll').addEventListener('click', delAllVersions);
+  document.querySelectorAll('#hcapp [data-ht]').forEach(b=>b.addEventListener('click',()=>hcTab(b.dataset.ht)));
+};
+hcInit();
+})();
+
+</script>
+
+<script>
+(function(){const g=document.getElementById('gate');
+const H=window.hcPwHash;
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+try{if(sessionStorage.getItem('gateOK')==='1'){g.remove();return}}catch(e){}
+document.getElementById('gateF').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('gatePw').value;
+ const h=window.hcPwHash||H;
+ if(h&&await sha(v)===h){try{sessionStorage.setItem('gateOK','1')}catch(x){}g.remove()}
+ else{document.getElementById('gateErr').textContent='Mật khẩu không đúng.';document.getElementById('gatePw').select()}};
+setTimeout(()=>{const i=document.getElementById('gatePw');if(i)i.focus()},50)})();
+</script>
+</body></html>
